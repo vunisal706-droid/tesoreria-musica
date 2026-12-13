@@ -235,9 +235,107 @@ table.xl tr.mes{scroll-margin-top:30px}
 .toast .undo{margin-left:6px;border:none;background:#e0effb;color:#08528f;font-weight:700;border-radius:8px;padding:5px 10px;cursor:pointer}
 @media print{.view.print-on .xl-wrap{max-height:none;overflow:visible;border:none;box-shadow:none}.view.print-on .xl-bar{display:none}}
 
+
+/* ===== Informe para presentar cuentas ===== */
+.inf-ctrl{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px;align-items:end}
+.inf-ctrl .f select,.inf-ctrl .f input,.inf-ctrl textarea{font:inherit;font-size:15px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:10px;min-height:44px;background:#fff;width:100%}
+.inf-ctrl textarea{min-height:64px;resize:vertical}
+.inf-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-rep{background:linear-gradient(135deg,#a8191b,#c9961a);border:none;color:#fff}
+.btn-rep:hover{filter:brightness(1.07)}
+.rwrap{overflow-x:auto;padding:18px 0;display:flex;flex-direction:column;align-items:center;gap:22px}
+.rpage{width:794px;height:1123px;flex:none;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.14);position:relative;overflow:hidden;font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif;color:#1e293b;padding:46px 50px 54px}
+.rpage .rp-top{display:flex;align-items:center;gap:12px;border-bottom:2px solid #f1e3b8;padding-bottom:10px;margin-bottom:18px}
+.rpage .rp-top img{height:40px}
+.rpage .rp-top b{font-family:'Cinzel','Lora',Georgia,serif;color:#a8191b;font-size:15px}
+.rpage .rp-top span{margin-left:auto;font-size:11.5px;color:#64748b;font-weight:600}
+.rpage .rp-foot{position:absolute;left:50px;right:50px;bottom:22px;display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;border-top:1px solid #eef2f6;padding-top:7px}
+.rpage h2.rt{font-size:25px;margin:0 0 4px;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.rpage h2.rt i{font-style:normal;display:inline-flex;width:38px;height:38px;border-radius:11px;align-items:center;justify-content:center;font-size:20px}
+.rpage p.rs{margin:0 0 16px;color:#64748b;font-size:13.5px}
+.rpage h3{font-size:15px;margin:16px 0 8px;color:#334155}
+.cover{padding:0!important;display:flex;flex-direction:column}
+.cover .band{background:linear-gradient(135deg,#a8191b 0%,#c13a1d 55%,#c9961a 100%);color:#fff;padding:44px 50px 36px;position:relative;overflow:hidden}
+.cover .band::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08)}
+.cover .band::before{content:"";position:absolute;right:120px;bottom:-140px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+.cover .logo{width:150px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.cover .band h1{font-family:'Cinzel','Lora',Georgia,serif;font-size:38px;margin:18px 0 4px;line-height:1.05}
+.cover .band .per{font-size:21px;font-weight:700;opacity:.95}
+.cover .band .ent{font-size:13.5px;opacity:.9;margin-top:6px}
+.cover .body{padding:26px 50px 60px;flex:1;display:flex;flex-direction:column}
+.kpis4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kp{border-radius:16px;padding:14px 14px 12px;background:#f8fafc;border:1px solid #eef2f6;position:relative;overflow:hidden}
+.kp .l{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#64748b}
+.kp .v{font-size:22px;font-weight:800;margin-top:5px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kp .d{font-size:11.5px;color:#64748b;margin-top:3px}
+.kp.big{grid-column:span 2}
+.kp.big .v{font-size:30px}
+.kp::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--k);opacity:.13}
+.pos2{color:#15803d}.neg2{color:#c81e1e}
+.resumen{background:#fffbeb;border:1px solid #f5e1a4;border-radius:16px;padding:14px 18px;margin-top:16px}
+.resumen h4{margin:0 0 6px;font-size:14px;color:#8a6208;letter-spacing:.3px}
+.resumen ul{margin:0;padding-left:0;list-style:none}
+.resumen li{position:relative;padding-left:22px;margin:6px 0;font-size:13.5px;line-height:1.45}
+.resumen li::before{content:"";position:absolute;left:4px;top:7px;width:9px;height:9px;border-radius:50%;background:#c9961a}
+.cuadre{display:flex;align-items:stretch;gap:8px;margin-top:16px}
+.cuadre div{flex:1;border-radius:12px;padding:10px 10px;text-align:center;background:#f8fafc;border:1px solid #eef2f6}
+.cuadre div b{display:block;font-size:16px;margin-top:3px;font-variant-numeric:tabular-nums}
+.cuadre div small{font-size:10.5px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.cuadre em{align-self:center;font-style:normal;font-weight:800;font-size:20px;color:#94a3b8}
+.rchart{position:relative;height:300px}
+.rchart.sm{height:240px}.rchart.xs{height:200px}
+table.rt{width:100%;border-collapse:collapse;font-size:12px}
+table.rt th{background:#f1f5f9;color:#475569;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;padding:6px 7px;text-align:left;position:static;border-bottom:none}
+table.rt td{padding:5px 7px;border-bottom:1px solid #eef2f6;font-variant-numeric:tabular-nums;background:#fff!important}
+table.rt td.n,table.rt th.n{text-align:right;white-space:nowrap}
+table.rt tr.tot td{font-weight:800;background:#f8fafc!important;border-top:2px solid #cbd5e1}
+.dot2{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pbar{height:8px;border-radius:99px;background:#eef2f6;overflow:hidden;min-width:60px}
+.pbar i{display:block;height:100%;border-radius:99px}
+.cols2{display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:start}
+.cols2 table.rt{font-size:11.5px}.cols2 table.rt td:first-child{white-space:nowrap}
+.stack100{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:6px 0 4px}
+.stack100 div{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden}
+.coins{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.coin{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hl div{border-radius:14px;padding:12px 13px;background:#f8fafc;border:1px solid #eef2f6}
+.hl .ic{font-size:22px}
+.hl b{display:block;font-size:17px;margin:3px 0 2px;font-variant-numeric:tabular-nums}
+.hl small{font-size:11.5px;color:#64748b;line-height:1.35;display:block}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.cmp div{border-radius:14px;padding:12px;border:1px solid #eef2f6;background:#fff}
+.cmp .arrow{font-size:13px;font-weight:800}
+.obs{border-left:4px solid #c9961a;background:#fffbeb;padding:10px 14px;border-radius:0 12px 12px 0;font-size:13px;white-space:pre-wrap}
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px}
+.firmas div{border-top:1.5px solid #334155;padding-top:6px;font-size:12.5px;text-align:center;color:#334155}
+.anx .mesb{margin-bottom:14px;break-inside:avoid}
+.anx .mesb h4{margin:0 0 6px;font-size:13px;background:#ff8080;color:#000;padding:4px 10px;border-radius:6px;font-family:Arial,sans-serif}
+.anx .twocol{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}
+.anx table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10.5px}
+.anx td{padding:2px 4px;border-bottom:1px solid #e5e7eb}
+.anx td.n{text-align:right;white-space:nowrap}
+.anx td.p{padding-left:16px;color:#475569}
+.anx tr.s td{font-weight:700;background:#f8fafc}
+.anx tr.t td{font-weight:700;background:#ffff00}
+/* Modo presentación */
+.rwrap.present{position:fixed;inset:0;z-index:500;background:linear-gradient(135deg,#eef6ff,#fdf6e7);padding:0;overflow:hidden;justify-content:center;align-items:center}
+.rwrap.present .rpage{display:none;position:absolute;left:50%;top:50%;transform-origin:center center;box-shadow:0 20px 60px rgba(15,23,42,.2)}
+.rwrap.present .rpage.cur{display:block}
+.rwrap.present .cover.cur{display:flex}
+.pres-ui{position:fixed;z-index:510;bottom:18px;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 8px 24px rgba(15,23,42,.18);font-weight:700}
+.pres-ui.on{display:flex}
+@media print{
+  body.print-inf .view.print-on .no-print{display:none!important}
+  body.print-inf .rwrap{padding:0;gap:0;display:block}
+  body.print-inf .rpage{box-shadow:none;page-break-after:always;break-after:page;margin:0}
+  body.print-inf .rpage:last-child{page-break-after:auto}
+}
+
 /* Impresión */
 @media print{
   @page{size:A4 portrait;margin:14mm}
+  body.print-inf{margin:0}
   body{background:#fff}
   .bg,header.top,.banner,.fab,.no-print,.head .acts,.month-nav{display:none!important}
   main{padding:0;max-width:none}
@@ -285,6 +383,7 @@ table.xl tr.mes{scroll-margin-top:30px}
     <button class="tab" data-v="caja"><svg class="ico"><use href="#i-coins"/></svg>Caja</button>
     <button class="tab" data-v="prof"><svg class="ico"><use href="#i-users"/></svg>Profesores</button>
     <button class="tab" data-v="graf"><svg class="ico"><use href="#i-chart"/></svg>Gráficas</button>
+    <button class="tab" data-v="informe"><svg class="ico"><use href="#i-doc"/></svg>Informe de cuentas</button>
     <button class="tab" data-v="ajustes"><svg class="ico"><use href="#i-gear"/></svg>Ajustes</button>
   </nav>
 </header>
@@ -371,6 +470,28 @@ table.xl tr.mes{scroll-margin-top:30px}
       <div class="card"><h3>Ingresos por tipo (año seleccionado)</h3><div class="chart-box"><canvas id="chIng"></canvas></div></div>
     </div>
     <div class="card" style="margin-top:16px"><h3>Gastos por categoría (año seleccionado)</h3><div class="chart-box tall"><canvas id="chGasCat"></canvas></div></div>
+  </section>
+
+  <!-- INFORME -->
+  <section class="view" id="v-informe">
+    <div class="no-print">
+      <div class="head"><div><h2>Informe para presentar cuentas</h2><p>Elige los meses y se prepara solo un informe completo, con gráficas y explicaciones, para imprimir o proyectar.</p></div></div>
+      <div class="card">
+        <div class="inf-ctrl">
+          <div class="f"><label for="iAnio">Año</label><select id="iAnio"></select></div>
+          <div class="f"><label for="iDesde">Desde</label><select id="iDesde"></select></div>
+          <div class="f"><label for="iHasta">Hasta</label><select id="iHasta"></select></div>
+          <div class="f"><label for="iNombre">Lo presenta</label><input id="iNombre" placeholder="Nombre de la tesorera"></div>
+          <div class="f" style="grid-column:1/-1"><label for="iObs">Observaciones para la reunión (opcional)</label><textarea id="iObs" placeholder="Ej.: La subvención del Ayuntamiento de este año todavía no se ha cobrado."></textarea></div>
+        </div>
+        <div class="inf-acts">
+          <button class="btn btn-rep" id="iPresentar"><svg class="ico"><use href="#i-chart"/></svg>Presentar en pantalla</button>
+          <button class="btn btn-primary" id="iImprimir"><svg class="ico"><use href="#i-print"/></svg>Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+    </div>
+    <div class="rwrap" id="informe"></div>
+    <div class="pres-ui" id="presUI"><button class="btn btn-sm btn-ghost" id="pPrev" aria-label="Anterior"><svg class="ico"><use href="#i-left"/></svg></button><span id="pNum"></span><button class="btn btn-sm btn-ghost" id="pNext" aria-label="Siguiente"><svg class="ico"><use href="#i-right"/></svg></button><button class="btn btn-sm" id="pSalir">Salir</button></div>
   </section>
 
   <!-- AJUSTES -->
@@ -571,7 +692,7 @@ function renderAll(){
   const ult=ks[ks.length-1]; $('#txtNuevoAnio').textContent='Abrir año '+(nextName(ult));
 }
 function renderView(){
-  ({inicio:renderInicio,hoja:renderHoja,movs:renderMovs,balance:renderBalance,caja:renderCaja,prof:renderProf,graf:renderGraf,ajustes:renderAjustes})[VIEW]();
+  ({inicio:renderInicio,hoja:renderHoja,movs:renderMovs,balance:renderBalance,caja:renderCaja,prof:renderProf,graf:renderGraf,informe:renderInforme,ajustes:renderAjustes})[VIEW]();
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;VIEW=b.dataset.v;$$('.tab').forEach(t=>t.classList.toggle('on',t===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+VIEW));renderView();window.scrollTo({top:0})});
 $('#selEj').addEventListener('change',e=>{CUR=e.target.value;localStorage.setItem(LS_KEY+'-cur',CUR);balMes=null;fillFilters();renderView()});
@@ -1078,8 +1199,190 @@ function commitXl(i){
 function toastUndo(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${esc(msg)}</span><button class="undo">Deshacer</button>`;
   t.querySelector('button').onclick=()=>{if(xlUndo){xlUndo.ej.movs.push(xlUndo.m);guardar(xlUndo.ej);xlUndo=null;renderView()}t.remove()};document.body.appendChild(t);setTimeout(()=>t.remove(),6000)}
 
+
+/* ================= Informe para presentar cuentas ================= */
+const CATCOL={'Cuotas de alumnos':'#0b6fc2','Matrículas':'#15803d','Subvenciones':'#c9961a','Actuaciones':'#7c3aed','Lotería':'#db2777','Otros ingresos':'#64748b',
+ 'Profesores':'#0b6fc2','Seguridad Social':'#c9961a','Impuestos':'#7c2d12','Refuerzos':'#a8191b','Asesoría y administración':'#7c3aed','Limpieza':'#0e7490','Gastos bancarios':'#64748b',
+ 'Instrumentos y partituras':'#15803d','Uniformes':'#db2777','Material y oficina':'#ea580c','Fiestas y eventos':'#9333ea','Seguros':'#0f766e','Charanga':'#b45309','Otros gastos':'#94a3b8'};
+const colCat=(c,i)=>CATCOL[c]||COLORS[i%COLORS.length];
+const nextYm=k=>{let[y,m]=k.split('-').map(Number);m++;if(m>12){m=1;y++}return y+'-'+String(m).padStart(2,'0')};
+const mesCorto=k=>cap(MESES[+k.slice(5)-1]).slice(0,3);
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const fpct=v=>String(v).replace('.',',')+' %';
+const sum=a=>r2(a.reduce((x,m)=>x+m.importe,0));
+function agrupa(L,key){const o={};L.forEach(m=>{const k=key(m);o[k]=(o[k]||0)+m.importe});return Object.entries(o).map(([k,v])=>[k,r2(v)]).sort((a,b)=>b[1]-a[1])}
+function datosInforme(e,desde,hasta){
+  const meses=mesesHoja(e).filter(k=>k>=desde&&k<=hasta);
+  const enR=m=>{const k=m.fecha.slice(0,7);return k>=desde&&k<=hasta};
+  const M=(e.movs||[]).filter(enR),B=M.filter(m=>m.cuenta==='banco'),C=M.filter(m=>m.cuenta==='caja');
+  const ing=B.filter(m=>m.tipo==='ingreso'&&!INTERNAS.has(m.categoria)),gas=B.filter(m=>m.tipo==='gasto'&&!INTERNAS.has(m.categoria));
+  const intern=B.filter(m=>INTERNAS.has(m.categoria)&&m.categoria!=='Ajustes'),aj=B.filter(m=>m.categoria==='Ajustes');
+  const net=L=>r2(L.reduce((a,m)=>a+(m.tipo==='ingreso'?1:-1)*m.importe,0));
+  const d={e,desde,hasta,meses,M,ing,gas,C,
+    bIni:saldoAntesDe(desde,'banco',e),bFin:saldoAntesDe(nextYm(hasta),'banco',e),
+    cIni:saldoAntesDe(desde,'caja',e),cFin:saldoAntesDe(nextYm(hasta),'caja',e),
+    tIng:sum(ing),tGas:sum(gas),netCaja:net(intern),netAj:net(aj),
+    cobros:sum(C.filter(m=>m.tipo==='ingreso')),pagos:sum(C.filter(m=>m.tipo==='gasto'))};
+  d.res=r2(d.tIng-d.tGas);
+  d.porMes=meses.map(k=>{const i=sum(ing.filter(m=>m.fecha.startsWith(k))),g=sum(gas.filter(m=>m.fecha.startsWith(k)));return{k,i,g,r:r2(i-g),ini:saldoAntesDe(k,'banco',e),fin:saldoAntesDe(nextYm(k),'banco',e),caja:saldoAntesDe(nextYm(k),'caja',e)}});
+  d.catIng=agrupa(ing,m=>m.categoria);d.catGas=agrupa(gas,m=>m.categoria);
+  d.prof=(()=>{const P=profData(gas);return Object.values(P).map(p=>({n:p.nombre,t:r2(p.total),m:p.meses})).sort((a,b)=>b.t-a.t)})();
+  d.tProf=sum(gas.filter(m=>m.categoria==='Profesores'));
+  // año anterior, mismos meses
+  const prevN=/^\d{4}$/.test(e.nombre)?String(+e.nombre-1):null,ep=prevN&&DB[prevN];
+  if(ep){const pd=(+desde.slice(0,4)-1)+desde.slice(4),ph=(+hasta.slice(0,4)-1)+hasta.slice(4);
+    const Mp=(ep.movs||[]).filter(m=>{const k=m.fecha.slice(0,7);return k>=pd&&k<=ph&&m.cuenta==='banco'&&!INTERNAS.has(m.categoria)});
+    if(Mp.length){d.prev={n:prevN,ing:sum(Mp.filter(m=>m.tipo==='ingreso')),gas:sum(Mp.filter(m=>m.tipo==='gasto')),
+      catIng:Object.fromEntries(agrupa(Mp.filter(m=>m.tipo==='ingreso'),m=>m.categoria)),catGas:Object.fromEntries(agrupa(Mp.filter(m=>m.tipo==='gasto'),m=>m.categoria)),
+      porMes:mesesHoja(ep).filter(k=>k>=pd&&k<=ph).map(k=>({i:sum(Mp.filter(m=>m.tipo==='ingreso'&&m.fecha.startsWith(k))),g:sum(Mp.filter(m=>m.tipo==='gasto'&&m.fecha.startsWith(k)))}))};d.prev.res=r2(d.prev.ing-d.prev.gas)}}
+  return d;
+}
+const perTxt=d=>d.desde===d.hasta?mesNom(d.desde):`${cap(MESES[+d.desde.slice(5)-1])}${d.desde.slice(0,4)!==d.hasta.slice(0,4)?' '+d.desde.slice(0,4):''} – ${mesNom(d.hasta)}`;
+const perLow=d=>d.desde===d.hasta?`en ${MESES[+d.desde.slice(5)-1]} de ${d.desde.slice(0,4)}`:`entre ${MESES[+d.desde.slice(5)-1]} y ${MESES[+d.hasta.slice(5)-1]} de ${d.hasta.slice(0,4)}`;
+function frases(d){
+  const F=[];
+  F.push(`${cap(perLow(d))} entraron <b>${eur(d.tIng)}</b> y salieron <b>${eur(d.tGas)}</b>.`);
+  if(d.res>=0)F.push(`El resultado es <b class="pos2">positivo: se ahorraron ${eur(d.res)}</b>, porque entró más dinero del que se gastó.`);
+  else F.push(`Se gastaron <b class="neg2">${eur(-d.res)} más de lo que entró</b>. Se pagó con el dinero que la Escuela tenía ahorrado en el banco.`);
+  if(d.catIng[0])F.push(`La principal fuente de dinero fue <b>${esc(d.catIng[0][0].toLowerCase())}</b>: ${eur(d.catIng[0][1])}, el ${fpct(pct(d.catIng[0][1],d.tIng))} de todo lo que entró.`);
+  if(d.catGas[0]){const p=pct(d.catGas[0][1],d.tGas);F.push(`El gasto más importante fue <b>${esc(d.catGas[0][0].toLowerCase())}</b>: de cada 10 € gastados, unos <b>${Math.round(p/10)} €</b> fueron para esto.`)}
+  F.push(`El dinero en el banco pasó de <b>${eur(d.bIni)}</b> a <b>${eur(d.bFin)}</b>${d.bFin>=d.bIni?' (sube '+eur(d.bFin-d.bIni)+')':' (baja '+eur(d.bIni-d.bFin)+')'}. En la caja quedan <b>${eur(d.cFin)}</b> en efectivo.`);
+  if(!d.catIng.some(c=>c[0]==='Subvenciones')){const yr=d.e.nombre;const ep=/^\d{4}$/.test(yr)&&DB[String(+yr-1)];
+    const sv=ep&&(ep.movs||[]).filter(m=>m.categoria==='Subvenciones'&&m.cuenta==='banco');
+    if(sv&&sv.length){const ml=[...new Set(sv.map(m=>MESES[+m.fecha.slice(5,7)-1]))];const mm=ml.length>1?ml.slice(0,-1).join(', ')+' y '+ml[ml.length-1]:ml[0];F.push(`Ojo: en estos meses <b>todavía no ha entrado la subvención</b>. El año pasado fueron <b>${eur(sum(sv))}</b> y llegaron en ${mm}. Por eso ahora parece que se gasta más de lo que entra.`)}}
+  if(d.prev){const vi=pct(d.tIng-d.prev.ing,d.prev.ing),vg=pct(d.tGas-d.prev.gas,d.prev.gas);
+    F.push(`Comparado con los mismos meses de ${d.prev.n}, los ingresos ${vi>=0?'<b>subieron</b>':'<b>bajaron</b>'} un ${fpct(Math.abs(vi))} y los gastos ${vg>=0?'<b>subieron</b>':'<b>bajaron</b>'} un ${fpct(Math.abs(vg))}.`)}
+  return F;
+}
+function pg(inner,num,tot,cls=''){return `<div class="rpage ${cls}"><div class="rp-top"><img src="logo.png" alt=""><b>Escuela de Música · Pinos Puente</b><span>${esc(INF.per)}</span></div>${inner}<div class="rp-foot"><span>Informe de cuentas · Asociación Músico Cultural Ciudad de Pinos Puente</span><span>Página ${num} de ${tot}</span></div></div>`}
+function tablaCat(list,total,prevObj){
+  return `<table class="rt"><thead><tr><th>Concepto</th><th class="n">Importe</th><th class="n">%</th>${prevObj?'':'<th style="width:90px"></th>'}${prevObj?'<th class="n">Año anterior</th>':''}</tr></thead><tbody>${list.map(([c,v],i)=>`<tr><td><span class="dot2" style="background:${colCat(c,i)}"></span>${esc(c)}</td><td class="n"><b>${eur(v)}</b></td><td class="n">${fpct(pct(v,total))}</td>${prevObj?'':`<td><div class="pbar"><i style="width:${pct(v,list[0][1])}%;background:${colCat(c,i)}"></i></div></td>`}${prevObj?`<td class="n">${prevObj[c]!=null?eur(prevObj[c]):'—'}</td>`:''}</tr>`).join('')}<tr class="tot"><td>TOTAL</td><td class="n">${eur(total)}</td><td class="n">100 %</td>${prevObj?'':'<td></td>'}${prevObj?`<td class="n">${eur(Object.values(prevObj).reduce((a,b)=>a+b,0))}</td>`:''}</tr></tbody></table>`;
+}
+function tablaCatMes(d,list,tipo){
+  const L=tipo==='i'?d.ing:d.gas;
+  return `<table class="rt"><thead><tr><th>Concepto</th>${d.meses.map(k=>`<th class="n">${mesCorto(k)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${list.map(([c,v],i)=>`<tr><td><span class="dot2" style="background:${colCat(c,i)}"></span>${esc(c)}</td>${d.meses.map(k=>{const x=sum(L.filter(m=>m.categoria===c&&m.fecha.startsWith(k)));return `<td class="n">${x?eur(x):'<span style="color:#cbd5e1">—</span>'}</td>`}).join('')}<td class="n"><b>${eur(v)}</b></td></tr>`).join('')}<tr class="tot"><td>TOTAL</td>${d.porMes.map(p=>`<td class="n">${eur(tipo==='i'?p.i:p.g)}</td>`).join('')}<td class="n">${eur(tipo==='i'?d.tIng:d.tGas)}</td></tr></tbody></table>`;
+}
+let INF={per:''},presIdx=0;
+function renderInforme(){
+  const ks=ordenEjercicios().slice().reverse();
+  const selA=$('#iAnio');if(!selA.options.length||![...selA.options].some(o=>o.value===CUR)){selA.innerHTML=ks.map(k=>`<option>${esc(k)}</option>`).join('')}
+  if(!selA.value||!DB[selA.value])selA.value=CUR;
+  const e=DB[selA.value],ms=mesesHoja(e);
+  const opts=ms.map(k=>`<option value="${k}">${mesNom(k)}</option>`).join('');
+  const dv=$('#iDesde').value,hv=$('#iHasta').value;
+  $('#iDesde').innerHTML=opts;$('#iHasta').innerHTML=opts;
+  const conDatos=ms.filter(k=>(e.movs||[]).some(m=>m.fecha.startsWith(k)));
+  $('#iDesde').value=ms.includes(dv)?dv:ms[0];
+  $('#iHasta').value=ms.includes(hv)?hv:(conDatos[conDatos.length-1]||ms[ms.length-1]);
+  if($('#iHasta').value<$('#iDesde').value)$('#iHasta').value=$('#iDesde').value;
+  if(!$('#iNombre').value)$('#iNombre').value=localStorage.getItem(LS_KEY+'-infNombre')||'';
+  generarInforme();
+}
+['iAnio','iDesde','iHasta'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(id==='iAnio'){$('#iDesde').value='';$('#iHasta').value=''}renderInforme()}));
+$('#iNombre').addEventListener('input',debounce(()=>{localStorage.setItem(LS_KEY+'-infNombre',$('#iNombre').value);generarInforme()},500));
+$('#iObs').addEventListener('input',debounce(generarInforme,600));
+function generarInforme(){
+  const e=DB[$('#iAnio').value];if(!e)return;
+  const d=datosInforme(e,$('#iDesde').value,$('#iHasta').value);
+  INF={per:perTxt(d),d};
+  const nombre=$('#iNombre').value.trim(),obs=$('#iObs').value.trim();
+  const hoyTxt=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  const pages=[];
+  // ---------- 1. Portada y resumen ----------
+  pages.push(`<div class="rpage cover"><div class="band"><img class="logo" src="logo.png" alt=""><h1>Informe de cuentas</h1><div class="per">${esc(INF.per)}</div><div class="ent">Escuela de Música · Asociación Músico Cultural Ciudad de Pinos Puente</div></div>
+  <div class="body">
+   <div class="kpis4">
+    <div class="kp big" style="--k:#15803d"><div class="l">💰 Ha entrado</div><div class="v pos2">${eur(d.tIng)}</div><div class="d">Ingresos del periodo</div></div>
+    <div class="kp big" style="--k:#c81e1e"><div class="l">🧾 Ha salido</div><div class="v neg2">${eur(d.tGas)}</div><div class="d">Gastos del periodo</div></div>
+    <div class="kp" style="--k:${d.res>=0?'#15803d':'#c81e1e'}"><div class="l">Resultado</div><div class="v ${d.res>=0?'pos2':'neg2'}">${d.res>=0?'+':'−'}${eur(Math.abs(d.res))}</div><div class="d">${d.res>=0?'Ahorro':'Se gastó más'}</div></div>
+    <div class="kp" style="--k:#0b6fc2"><div class="l">🏦 Banco al final</div><div class="v">${eur(d.bFin)}</div><div class="d">Al final del periodo</div></div>
+    <div class="kp" style="--k:#c9961a"><div class="l">🪙 Caja</div><div class="v">${eur(d.cFin)}</div><div class="d">Efectivo</div></div>
+    <div class="kp" style="--k:#7c3aed"><div class="l">Total disponible</div><div class="v">${eur(d.bFin+d.cFin)}</div><div class="d">Banco + caja</div></div>
+   </div>
+   <div class="resumen"><h4>✨ EN POCAS PALABRAS</h4><ul>${frases(d).map(f=>`<li>${f}</li>`).join('')}</ul></div>
+   <h3 style="margin-top:18px">🏦 Cómo ha cambiado el dinero del banco</h3>
+   <div class="cuadre"><div><small>Había al empezar</small><b>${eur(d.bIni)}</b></div><em>+</em><div style="background:#f0fdf4"><small>Ha entrado</small><b class="pos2">${eur(d.tIng)}</b></div><em>−</em><div style="background:#fef2f2"><small>Ha salido</small><b class="neg2">${eur(d.tGas)}</b></div>${Math.abs(d.netCaja+d.netAj)>=0.01?`<em>${d.netCaja+d.netAj>=0?'+':'−'}</em><div><small>Movimientos con la caja</small><b>${eur(Math.abs(d.netCaja+d.netAj))}</b></div>`:''}<em>=</em><div style="background:#eff6ff;border-color:#bfdbfe"><small>Hay al terminar</small><b style="color:#0b6fc2">${eur(d.bFin)}</b></div></div>
+   <div style="margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:#64748b;padding-top:14px"><span>Presenta: <b style="color:#334155">${esc(nombre||'La Tesorería')}</b></span><span>Pinos Puente, ${hoyTxt}</span></div>
+  </div></div>`);
+  // ---------- 2. Mes a mes ----------
+  pages.push(['<h2 class="rt"><i style="background:#e0effb">📅</i>Mes a mes</h2><p class="rs">Lo que entró y salió cada mes, y cómo quedó el banco al final de cada uno.</p><div class="rchart"><canvas id="rcMeses"></canvas></div>'+
+   `<h3>Tabla resumen por meses</h3><table class="rt"><thead><tr><th>Mes</th><th class="n">Saldo al empezar</th><th class="n">Ingresos</th><th class="n">Gastos</th><th class="n">Resultado</th><th class="n">Saldo al terminar</th><th class="n">Caja</th></tr></thead><tbody>${d.porMes.map(p=>`<tr><td><b>${mesNom(p.k)}</b></td><td class="n">${eur(p.ini)}</td><td class="n pos2">${eur(p.i)}</td><td class="n neg2">${eur(p.g)}</td><td class="n ${p.r>=0?'pos2':'neg2'}">${p.r>=0?'+':'−'}${eur(Math.abs(p.r))}</td><td class="n"><b>${eur(p.fin)}</b></td><td class="n">${eur(p.caja)}</td></tr>`).join('')}<tr class="tot"><td>TOTAL</td><td class="n">${eur(d.bIni)}</td><td class="n">${eur(d.tIng)}</td><td class="n">${eur(d.tGas)}</td><td class="n">${d.res>=0?'+':'−'}${eur(Math.abs(d.res))}</td><td class="n">${eur(d.bFin)}</td><td class="n">${eur(d.cFin)}</td></tr></tbody></table>`+
+   (d.porMes.length>1?`<div class="hl" style="margin-top:16px">${(()=>{const mi=d.porMes.reduce((a,b)=>b.i>a.i?b:a),mg=d.porMes.reduce((a,b)=>b.g>a.g?b:a);const media=r2(d.tGas/d.porMes.length);return `<div><div class="ic">📈</div><small>Mes con más ingresos</small><b>${mesNom(mi.k)}</b><small>${eur(mi.i)}</small></div><div><div class="ic">📉</div><small>Mes con más gastos</small><b>${mesNom(mg.k)}</b><small>${eur(mg.g)}</small></div><div><div class="ic">⚖️</div><small>Gasto medio al mes</small><b>${eur(media)}</b><small>Ingreso medio: ${eur(r2(d.tIng/d.porMes.length))}</small></div>`})()}</div>`:''),'']);
+  // ---------- 3. Ingresos ----------
+  const cuotas=d.catIng.find(c=>c[0]==='Cuotas de alumnos'),matr=d.catIng.find(c=>c[0]==='Matrículas');
+  pages.push(['<h2 class="rt"><i style="background:#dcfce7">💰</i>¿De dónde viene el dinero?</h2><p class="rs">Todos los ingresos del periodo, agrupados por tipo.</p>'+
+   `<div class="cols2"><div class="rchart sm"><canvas id="rcIng"></canvas></div><div>${d.catIng.length?tablaCat(d.catIng,d.tIng,d.prev&&d.prev.catIng):'<p class="rs">No hay ingresos en estos meses.</p>'}${d.prev?`<p style="font-size:11px;color:#94a3b8;margin:6px 0 0">«Año anterior» = mismos meses de ${d.prev.n}.</p>`:''}</div></div>`+
+   (d.catIng.length?`<h3>Ingresos de cada mes</h3>${tablaCatMes(d,d.catIng,'i')}`:'')+
+   `<div class="hl" style="margin-top:16px"><div><div class="ic">🎓</div><small>Cuotas de alumnos</small><b>${eur(cuotas?cuotas[1]:0)}</b><small>Media al mes: ${eur(r2((cuotas?cuotas[1]:0)/Math.max(1,d.meses.length)))}</small></div><div><div class="ic">📝</div><small>Matrículas</small><b>${eur(matr?matr[1]:0)}</b><small>${(()=>{const n=d.ing.filter(m=>m.categoria==='Matrículas').reduce((a,m)=>{const x=parseInt(m.concepto);return a+(isNaN(x)?1:x)},0);return n?n+' matrículas aprox.':'Sin matrículas en estos meses'})()}</small></div><div><div class="ic">⭐</div><small>Ingreso más grande</small>${(()=>{const m=d.ing.slice().sort((a,b)=>b.importe-a.importe)[0];return m?`<b>${eur(m.importe)}</b><small>${esc(m.concepto)} · ${mesNom(m.fecha.slice(0,7))}</small>`:'<b>—</b>'})()}</div></div>`,'']);
+  // ---------- 4. Gastos ----------
+  const top=d.catGas.slice(0,6),resto=r2(d.catGas.slice(6).reduce((a,c)=>a+c[1],0));const st=resto?[...top,['Resto',resto]]:top;
+  pages.push(['<h2 class="rt"><i style="background:#fee2e2">🧾</i>¿En qué se ha gastado?</h2><p class="rs">Todos los gastos del periodo, agrupados por tipo.</p>'+
+   `<h3 style="margin-top:0">De cada 100 € que se gastan…</h3><div class="stack100">${st.map(([c,v],i)=>`<div style="width:${pct(v,d.tGas)}%;background:${c==='Resto'?'#cbd5e1':colCat(c,i)}" title="${esc(c)}">${pct(v,d.tGas)>=7?Math.round(pct(v,d.tGas))+' €':''}</div>`).join('')}</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:#475569;margin-bottom:10px">${st.map(([c,v],i)=>`<span><span class="dot2" style="background:${c==='Resto'?'#cbd5e1':colCat(c,i)}"></span>${esc(c)} (${Math.round(pct(v,d.tGas))} €)</span>`).join('')}</div>`+
+   `<div class="rchart" style="height:250px"><canvas id="rcGas"></canvas></div><h3>Tabla de gastos por tipo</h3>${d.catGas.length?tablaCat(d.catGas,d.tGas,d.prev&&d.prev.catGas):'<p class="rs">No hay gastos en estos meses.</p>'}${d.prev?`<p style="font-size:11px;color:#94a3b8;margin:6px 0 0">«Año anterior» = mismos meses de ${d.prev.n}.</p>`:''}`,'']);
+  const bigG=d.gas.filter(m=>m.categoria!=='Profesores').sort((a,b)=>b.importe-a.importe).slice(0,6);
+  pages.push(['<h2 class="rt"><i style="background:#fee2e2">🔎</i>Los gastos, mes a mes</h2><p class="rs">Cuánto se gastó en cada cosa cada mes, y los gastos más grandes del periodo.</p>'+
+   (d.catGas.length?tablaCatMes(d,d.catGas,'g'):'')+
+   `<h3>Los gastos más grandes (sin contar nóminas)</h3><table class="rt"><thead><tr><th>Mes</th><th>Concepto</th><th>Tipo</th><th class="n">Importe</th></tr></thead><tbody>${bigG.map(m=>`<tr><td>${mesNom(m.fecha.slice(0,7))}</td><td>${esc(m.concepto)}</td><td style="white-space:nowrap"><span class="dot2" style="background:${colCat(m.categoria,0)}"></span>${esc(m.categoria)}</td><td class="n"><b>${eur(m.importe)}</b></td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>'}</tbody></table>`,'']);
+  // ---------- 5. Profesores y caja ----------
+  pages.push(['<h2 class="rt"><i style="background:#e0effb">🎻</i>Profesorado y caja</h2><p class="rs">Lo pagado a cada profesor y profesora, mes a mes, y el movimiento del dinero en efectivo.</p>'+
+   (d.prof.length?`<div class="rchart xs"><canvas id="rcProf"></canvas></div><table class="rt" style="margin-top:8px"><thead><tr><th>Profesor/a</th>${d.meses.map(k=>`<th class="n">${mesCorto(k)}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${d.prof.map(p=>`<tr><td>${esc(p.n)}</td>${d.meses.map(k=>`<td class="n">${p.m[k]?eur(p.m[k]):'<span style="color:#cbd5e1">—</span>'}</td>`).join('')}<td class="n"><b>${eur(p.t)}</b></td></tr>`).join('')}<tr class="tot"><td>TOTAL</td>${d.meses.map(k=>`<td class="n">${eur(d.prof.reduce((a,p)=>a+(p.m[k]||0),0))}</td>`).join('')}<td class="n">${eur(d.prof.reduce((a,p)=>a+p.t,0))}</td></tr></tbody></table><p style="font-size:12.5px;margin:8px 0 0">👉 El profesorado supone el <b>${fpct(pct(d.tProf,d.tGas))}</b> de todo el gasto del periodo${d.catGas.find(c=>c[0]==='Seguridad Social')?`; con la Seguridad Social, el <b>${fpct(pct(d.tProf+d.catGas.find(c=>c[0]==='Seguridad Social')[1],d.tGas))}</b>`:''}.</p>`:'<p class="rs">No hay pagos a profesores en estos meses.</p>')+
+   `<h3>🪙 Caja (dinero en efectivo)</h3><div class="cuadre"><div><small>Había al empezar</small><b>${eur(d.cIni)}</b></div><em>+</em><div style="background:#f0fdf4"><small>Cobros</small><b class="pos2">${eur(d.cobros)}</b></div><em>−</em><div style="background:#fef2f2"><small>Pagos</small><b class="neg2">${eur(d.pagos)}</b></div><em>=</em><div style="background:#fffbeb;border-color:#f5e1a4"><small>Hay al terminar</small><b style="color:#8a6208">${eur(d.cFin)}</b></div></div><p style="font-size:11.5px;color:#64748b;margin:8px 0 0">Los pagos hechos en efectivo ya están incluidos en los gastos de las páginas anteriores.</p>`,'']);
+  // ---------- 6. Comparativa, destacados, observaciones y firmas ----------
+  pages.push(['<h2 class="rt"><i style="background:#fdf3d7">🏆</i>Datos destacados</h2><p class="rs">Lo más importante para comentar en la reunión.</p>'+
+   (d.prev?`<h3 style="margin-top:0">Comparado con los mismos meses de ${d.prev.n}</h3><div class="cmp">${[['Ingresos',d.tIng,d.prev.ing,true],['Gastos',d.tGas,d.prev.gas,false],['Resultado',d.res,d.prev.res,true]].map(([t,a,b,bueno])=>{const v=b?pct(a-b,Math.abs(b)):0;const up=a>=b;const good=bueno?up:!up;return `<div><small style="color:#64748b;font-weight:700">${t}</small><div style="font-size:19px;font-weight:800;margin:3px 0">${eur(a)}</div><div class="arrow" style="color:${good?'#15803d':'#c81e1e'}">${up?'▲':'▼'} ${b?fpct(Math.abs(v)):''} <span style="color:#94a3b8;font-weight:600">(${d.prev.n}: ${eur(b)})</span></div></div>`}).join('')}</div><div class="rchart xs" style="margin-top:10px"><canvas id="rcCmp"></canvas></div>`:'<p class="rs">No hay datos del año anterior para comparar.</p>')+
+   (()=>{const H=[];const tops=d.ing.slice().sort((a,b)=>b.importe-a.importe)[0];const topg=d.gas.slice().sort((a,b)=>b.importe-a.importe)[0];
+     const cu=d.catIng.find(c=>c[0]==='Cuotas de alumnos');
+     H.push(`<div><div class="ic">💶</div><small>Ingreso más grande</small><b>${tops?eur(tops.importe):'—'}</b><small>${tops?esc(tops.concepto):''}</small></div>`);
+     H.push(`<div><div class="ic">🧾</div><small>Gasto más grande</small><b>${topg?eur(topg.importe):'—'}</b><small>${topg?esc(topg.concepto):''}</small></div>`);
+     H.push(`<div><div class="ic">🎓</div><small>Las cuotas cubren</small><b>${fpct(pct(cu?cu[1]:0,d.tGas))}</b><small>de todo lo que se gasta</small></div>`);
+     return `<h3>De un vistazo</h3><div class="hl">${H.join('')}</div>`})()+
+   (obs?`<h3>📝 Observaciones</h3><div class="obs">${esc(obs)}</div>`:'')+
+   `<div class="firmas"><div>Fdo.: ${esc(nombre||'La Tesorera')}<br><span style="color:#94a3b8">Tesorería</span></div><div>Vº Bº<br><span style="color:#94a3b8">Presidencia</span></div></div>`,'']);
+  // ---------- 7+. Anexo: detalle como en el Excel ----------
+  const anexoBlocks=d.meses.map(k=>{const L=d.M.filter(m=>m.fecha.startsWith(k)&&m.cuenta==='banco');const I=L.filter(m=>m.tipo==='ingreso'),G=ordenar(L.filter(m=>m.tipo==='gasto'));
+    const ini=saldoAntesDe(k,'banco',e),fin=saldoAntesDe(nextYm(k),'banco',e),ti=sum(I),tg=sum(G);let gh='',grp=null;
+    G.forEach(m=>{if(m.persona){if(grp!==m.concepto){gh+=`<tr><td colspan="2"><b>${esc(m.concepto)}</b></td></tr>`;grp=m.concepto}gh+=`<tr><td class="p">${esc(m.persona)}</td><td class="n">${fx(m.importe)}</td></tr>`}else{grp=null;gh+=`<tr><td>${esc(m.concepto)}</td><td class="n">${fx(m.importe)}</td></tr>`}});
+    return `<div class="mesb"><h4>${mesNom(k).toUpperCase()}</h4><div class="twocol"><table><tr class="s"><td>Saldo al ${iniMesTxt(k)}</td><td class="n">${fx(ini)}</td></tr>${ordenar(I).map(m=>`<tr><td>${esc(m.concepto)}</td><td class="n">${fx(m.importe)}</td></tr>`).join('')}<tr class="t"><td>TOTAL ${mesNom(k).toUpperCase()}</td><td class="n">${fx(ini+ti)}</td></tr></table><table>${gh}<tr class="s"><td>Saldo al ${finMesTxt(k)}</td><td class="n">${fx(fin)}</td></tr><tr class="t"><td>TOTAL ${mesNom(k).toUpperCase()}</td><td class="n">${fx(tg+fin)}</td></tr></table></div></div>`});
+  // montar páginas normales
+  const wrap=$('#informe');
+  const total0=pages.length;
+  wrap.innerHTML=pages.map((p,i)=>typeof p==='string'?p:pg(p[0],i+1,'§',p[1])).join('');
+  // repartir el anexo en páginas según quepa
+  const head='<h2 class="rt"><i style="background:#ffe4e4">📒</i>Anexo: detalle de cada mes</h2><p class="rs">Todos los apuntes del banco, igual que en la hoja de cuentas.</p>';
+  let cur=null,body=null;const nueva=()=>{wrap.insertAdjacentHTML('beforeend',pg(`<div class="anx">${wrap.querySelectorAll('.anx').length?'':head}<div class="anxb"></div></div>`,0,'§'));cur=wrap.lastElementChild;body=cur.querySelector('.anxb')};
+  nueva();
+  anexoBlocks.forEach(b=>{body.insertAdjacentHTML('beforeend',b);const lim=cur.querySelector('.rp-foot').offsetTop-10;const last=body.lastElementChild;if(last.offsetTop+last.offsetHeight>lim&&body.children.length>1){last.remove();nueva();body.insertAdjacentHTML('beforeend',b)}});
+  // numerar
+  const P=[...wrap.querySelectorAll('.rpage')];P.forEach((p,i)=>{const f=p.querySelector('.rp-foot span:last-child');if(f)f.textContent=`Página ${i+1} de ${P.length}`});
+  dibujarGraficasInforme(d);
+  if(wrap.classList.contains('present'))mostrarPagina(Math.min(presIdx,P.length-1));
+}
+function rchart(id,cfg){const el=document.getElementById(id);if(!el)return;charts[id]?.destroy();cfg.options=Object.assign({animation:false,maintainAspectRatio:false,responsive:true,devicePixelRatio:2},cfg.options||{});charts[id]=new Chart(el,cfg)}
+function dibujarGraficasInforme(d){
+  const lab=d.meses.map(k=>cap(MESES[+k.slice(5)-1]));
+  rchart('rcMeses',{data:{labels:lab,datasets:[{type:'bar',label:'Ingresos',data:d.porMes.map(p=>p.i),backgroundColor:'#22a05a',borderRadius:8,order:2},{type:'bar',label:'Gastos',data:d.porMes.map(p=>p.g),backgroundColor:'#e05252',borderRadius:8,order:2},{type:'line',label:'Saldo del banco al final del mes',data:d.porMes.map(p=>p.fin),borderColor:'#0b6fc2',backgroundColor:'#0b6fc2',borderWidth:3,tension:.3,pointRadius:5,order:1}]},options:{plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+eur(c.raw)}}},scales:{y:{ticks:tickEur,beginAtZero:true}}}});
+  rchart('rcIng',{type:'doughnut',data:{labels:d.catIng.map(c=>c[0]),datasets:[{data:d.catIng.map(c=>c[1]),backgroundColor:d.catIng.map((c,i)=>colCat(c[0],i)),borderWidth:3,borderColor:'#fff'}]},options:{cutout:'58%',plugins:{legend:{position:'bottom',labels:{boxWidth:11,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+': '+eur(c.raw)}}}}});
+  rchart('rcGas',{type:'bar',data:{labels:d.catGas.map(c=>c[0]),datasets:[{data:d.catGas.map(c=>c[1]),backgroundColor:d.catGas.map((c,i)=>colCat(c[0],i)),borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>eur(c.raw)}}},scales:{x:{ticks:tickEur},y:{ticks:{font:{size:11}}}}}});
+  if(d.prof.length)rchart('rcProf',{type:'bar',data:{labels:d.prof.map(p=>p.n),datasets:[{data:d.prof.map(p=>p.t),backgroundColor:'#0b6fc2',borderRadius:6}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>eur(c.raw)}}},scales:{y:{ticks:tickEur},x:{ticks:{font:{size:10}}}}}});
+  if(d.prev)rchart('rcCmp',{type:'bar',data:{labels:lab,datasets:[{label:'Ingresos '+d.prev.n,data:d.prev.porMes.map(p=>p.i),backgroundColor:'#bbf7d0',borderRadius:5},{label:'Ingresos '+d.e.nombre,data:d.porMes.map(p=>p.i),backgroundColor:'#22a05a',borderRadius:5},{label:'Gastos '+d.prev.n,data:d.prev.porMes.map(p=>p.g),backgroundColor:'#fecaca',borderRadius:5},{label:'Gastos '+d.e.nombre,data:d.porMes.map(p=>p.g),backgroundColor:'#e05252',borderRadius:5}]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:11,font:{size:10.5}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+eur(c.raw)}}},scales:{y:{ticks:tickEur}}}});
+}
+// Imprimir
+$('#iImprimir').addEventListener('click',()=>{const v=$('#v-informe');v.classList.add('print-on');document.body.classList.add('print-inf');
+  const st=document.createElement('style');st.id='pgInf';st.textContent='@page{size:A4 portrait;margin:0}';document.head.appendChild(st);
+  setTimeout(()=>{window.print();setTimeout(()=>{v.classList.remove('print-on');document.body.classList.remove('print-inf');st.remove()},600)},150)});
+// Presentación
+function escalaPres(){const P=$$('#informe .rpage');const s=Math.min((innerWidth-40)/794,(innerHeight-90)/1123);P.forEach(p=>p.style.transform=`translate(-50%,-54%) scale(${s})`)}
+function mostrarPagina(i){const P=$$('#informe .rpage');presIdx=Math.max(0,Math.min(i,P.length-1));P.forEach((p,j)=>p.classList.toggle('cur',j===presIdx));$('#pNum').textContent=`${presIdx+1} / ${P.length}`;escalaPres()}
+function salirPres(){$('#informe').classList.remove('present');$('#presUI').classList.remove('on');$$('#informe .rpage').forEach(p=>{p.style.transform='';p.classList.remove('cur')});if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('#iPresentar').addEventListener('click',()=>{$('#informe').classList.add('present');$('#presUI').classList.add('on');mostrarPagina(0);document.documentElement.requestFullscreen?.().catch(()=>{})});
+$('#pPrev').addEventListener('click',()=>mostrarPagina(presIdx-1));$('#pNext').addEventListener('click',()=>mostrarPagina(presIdx+1));$('#pSalir').addEventListener('click',salirPres);
+$('#informe').addEventListener('click',e=>{if(!$('#informe').classList.contains('present'))return;mostrarPagina(presIdx+(e.clientX<innerWidth/3?-1:1))});
+document.addEventListener('keydown',e=>{if(!$('#informe').classList.contains('present'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();mostrarPagina(presIdx+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();mostrarPagina(presIdx-1)}else if(e.key==='Escape')salirPres()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#informe').classList.contains('present'))salirPres()});
+addEventListener('resize',()=>{if($('#informe').classList.contains('present'))escalaPres()});
+
 /* ================= Novedades (una vez por dispositivo) ================= */
-const NOVEDAD={v:'1.3',tit:'Novedad: Hoja Excel',txt:'Nueva pestaña «Hoja Excel»: igual que tu Excel de siempre. Escribe ahí como siempre; se guarda solo y aparece en toda la app.'};
+const NOVEDAD={v:'1.4',tit:'Novedad: Informe de cuentas',txt:'Nueva pestaña «Informe de cuentas»: elige los meses y sale un informe completo con gráficas para imprimir o presentar en pantalla.'};
 function novedades(){
   const k=LS_KEY+'-novedad';if(localStorage.getItem(k)===NOVEDAD.v)return;localStorage.setItem(k,NOVEDAD.v);
   $('#mConfTit').textContent=NOVEDAD.tit;$('#mConfTxt').textContent=NOVEDAD.txt;$('#mConfOk').textContent='Entendido';$('#mConfOk').className='btn btn-primary';$('#mConfNo').style.display='none';confCb=null;openModal('#mConf');
