@@ -334,9 +334,9 @@ tr:hover .row-acts{opacity:1}
         <p class="muted" style="margin-top:0">Descarga los movimientos con un resumen mensual.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="xlsAnio"><svg class="ico"><use href="#i-down"/></svg>Año seleccionado</button><button class="btn" id="xlsTodo">Todos los años</button></div></div>
       <div class="card"><h3>Nuevo año</h3>
-        <p class="muted" style="margin-top:0">Abre el año siguiente con los saldos finales del banco y la caja.</p>
+        <p class="muted" style="margin-top:0">Cada 1 de enero el año nuevo se abre solo, con los saldos finales del anterior. Si quieres, puedes abrirlo antes.</p>
         <button class="btn btn-gold" id="btnNuevoAnio"><svg class="ico"><use href="#i-plus"/></svg><span id="txtNuevoAnio">Abrir año</span></button></div>
-      <div class="card"><h3>Saldos iniciales del año</h3>
+      <div class="card"><h3>Saldos iniciales del año</h3><p class="muted" style="margin-top:0;font-size:13px" id="sIniInfo"></p>
         <div class="fgrid"><div class="f"><label for="sIniB">Banco</label><input type="number" step="0.01" id="sIniB"></div><div class="f"><label for="sIniC">Caja</label><input type="number" step="0.01" id="sIniC"></div></div>
         <div class="m-acts"><button class="btn btn-primary btn-sm" id="btnSaldos">Guardar saldos</button></div></div>
       <div class="card"><h3>Copia de seguridad</h3>
@@ -464,8 +464,28 @@ const Store={
 };
 async function guardar(ej){
   status('busy');
-  try{ej.actualizado=new Date().toISOString();await Store.save(ej);status('ok');return true}
+  try{ej.actualizado=new Date().toISOString();await Store.save(ej);await arrastrar(ej.nombre);status('ok');return true}
   catch(e){console.error(e);status('err');toast('No se ha podido guardar. Comprueba la conexión.',true);return false}
+}
+
+/* ================= Años futuros ================= */
+// Los años nuevos se abren solos y su saldo inicial es siempre el saldo final del año anterior
+const anioNum=n=>+String(n).slice(-4);
+async function arrastrar(desde){
+  const ks=ordenEjercicios();let i=ks.indexOf(desde);if(i<0)return;
+  for(let j=i+1;j<ks.length;j++){const e=DB[ks[j]];if(!e.arrastre)break;const s=saldos(DB[ks[j-1]]);
+    if(e.saldoInicialBanco!==s.banco||e.saldoInicialCaja!==s.caja){e.saldoInicialBanco=s.banco;e.saldoInicialCaja=s.caja;await Store.save(e)}}
+}
+async function crearHasta(y){
+  let ks=ordenEjercicios(),creado=null;if(!ks.length)return null;
+  for(let a=anioNum(ks[ks.length-1])+1;a<=y;a++){const prev=DB[ordenEjercicios().pop()],s=saldos(prev),n=String(a);
+    DB[n]={nombre:n,inicio:n+'-01',arrastre:true,saldoInicialBanco:s.banco,saldoInicialCaja:s.caja,movs:[]};await guardar(DB[n]);creado=n}
+  return creado;
+}
+async function ejercicioDeFecha(fecha){
+  const y=+fecha.slice(0,4);if(DB[String(y)])return DB[String(y)];
+  const ks=ordenEjercicios();if(y>anioNum(ks[ks.length-1])){await crearHasta(y);return DB[String(y)]}
+  return ej();
 }
 
 /* ================= Cálculos ================= */
@@ -655,15 +675,16 @@ function renderGraf(){
 /* ---------- Ajustes ---------- */
 function renderAjustes(){
   $('#sIniB').value=ej().saldoInicialBanco;$('#sIniC').value=ej().saldoInicialCaja;
+  $('#sIniInfo').textContent=ej().arrastre?'Se ponen solos con el saldo final del año anterior. Si los cambias a mano, dejan de actualizarse solos.':'Saldos fijados a mano (o del Excel).';
   $('#sesInfo').textContent=MODO==='local'?'Modo local: los datos se guardan solo en este navegador.':'Conectado a la nube. Los datos se ven igual en cualquier dispositivo con la sesión iniciada.';
   $('#btnLogout').style.display=MODO==='local'?'none':'';
 }
-$('#btnSaldos').addEventListener('click',async()=>{const e=ej();e.saldoInicialBanco=r2(+$('#sIniB').value||0);e.saldoInicialCaja=r2(+$('#sIniC').value||0);if(await guardar(e))toast('Saldos iniciales guardados')});
+$('#btnSaldos').addEventListener('click',async()=>{const e=ej();e.arrastre=false;e.saldoInicialBanco=r2(+$('#sIniB').value||0);e.saldoInicialCaja=r2(+$('#sIniC').value||0);if(await guardar(e))toast('Saldos iniciales guardados')});
 function nextName(n){if(!n)return String(new Date().getFullYear());if(n.includes('-')){const y=+n.slice(5);return String(y+1)}return String(+n+1)}
 $('#btnNuevoAnio').addEventListener('click',()=>{
   const ks=ordenEjercicios(),ult=ks[ks.length-1],nn=nextName(ult),s=saldos(DB[ult]);
   confirmar(`Abrir el año ${nn}`,`Empezará con <b>${eur(s.banco)}</b> en el banco y <b>${eur(s.caja)}</b> en caja (saldos finales de ${esc(ult)}).`,'Abrir año',async()=>{
-    DB[nn]={nombre:nn,inicio:nn+'-01',saldoInicialBanco:s.banco,saldoInicialCaja:s.caja,movs:[]};
+    DB[nn]={nombre:nn,inicio:nn+'-01',arrastre:true,saldoInicialBanco:s.banco,saldoInicialCaja:s.caja,movs:[]};
     if(await guardar(DB[nn])){CUR=nn;localStorage.setItem(LS_KEY+'-cur',CUR);renderAll();toast('Año '+nn+' abierto')}
   });
 });
@@ -681,6 +702,7 @@ async function importarHistorico(h){
   try{
     if(!h||typeof h!=='object'||!Object.values(h).every(e=>e&&Array.isArray(e.movs)))throw new Error('formato');
     for(const k in h){h[k].movs.forEach(m=>m.id=m.id||uid());h[k].inicio=h[k].inicio||h[k].movs[0]?.fecha.slice(0,7)||null;DB[k]=h[k];await guardar(DB[k])}
+    await crearHasta(new Date().getFullYear());
     CUR=ordenEjercicios().pop();localStorage.setItem(LS_KEY+'-cur',CUR);renderAll();toast('Histórico importado: '+Object.keys(h).length+' años');
   }catch(e){console.error(e);toast('Ese archivo no es el histórico de la Escuela de Música',true)}
   finally{btn.disabled=false;btn.textContent='Importar histórico'}
@@ -765,7 +787,7 @@ $('#segTipo').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('#segForma').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.forma=b.dataset.f;refreshForm()}});
 $('#segDir').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F.dir=b.dataset.d;refreshForm()}});
 $('#mCat').addEventListener('change',refreshForm);$('#mTipo').addEventListener('change',refreshForm);$('#mLibro').addEventListener('change',refreshForm);
-function fechaDefecto(){const e=ej(),h=hoy();const ms=mesesDe();if(!ms.length||(h.slice(0,7)>=ms[0]&&h.slice(0,4)<=CUR.slice(-4)))return h;return ms[ms.length-1]+'-01'}
+function fechaDefecto(){const h=hoy();if(anioNum(CUR)>=+h.slice(0,4))return anioNum(CUR)===+h.slice(0,4)?h:CUR.slice(-4)+'-01-01';const ms=mesesDe();return ms.length?ms[ms.length-1]+'-01':h}
 function openNew(tipo){
   if(!ej())return;F={modo:'new',tipo,forma:'banco',dir:'bc',id:null};
   $('#formMov').reset();$('#mErr').textContent='';$('#mDel').style.display='none';$('#mCat').innerHTML='';
@@ -787,7 +809,7 @@ $('#formMov').addEventListener('submit',async ev=>{
   if(!(imp>0)){err.textContent='⚠ Escribe un importe mayor que cero.';return}
   const e=ej();
   // ¿la fecha cae en otro año abierto?
-  const target=e;
+  const target=F.modo==='edit'?e:await ejercicioDeFecha(fecha);
   const conc=$('#mConc').value.trim(),cat=$('#mCat').value,pers=$('#mPers').value.trim();
   const btn=$('#mSave');btn.disabled=true;
   try{
@@ -811,8 +833,8 @@ $('#formMov').addEventListener('submit',async ev=>{
       }
       nuevos.forEach(n=>{n.fecha=fecha;n.importe=imp;n.orden=o++});target.movs.push(...nuevos);
     }
-    closeModals();if(await guardar(target)){toast(F.modo==='edit'?'Cambios guardados':'Apunte guardado')}
-    fillFilters();renderView();
+    closeModals();if(await guardar(target)){toast(F.modo==='edit'?'Cambios guardados':'Apunte guardado'+(target!==e?' en '+target.nombre:''))}
+    if(target!==e){CUR=target.nombre;localStorage.setItem(LS_KEY+'-cur',CUR);renderAll()}else{fillFilters();renderView()}
   }finally{btn.disabled=false}
 });
 function borrar(id){
@@ -847,13 +869,13 @@ $('#formNom').addEventListener('submit',async e=>{
   e.preventDefault();const fecha=$('#nFecha').value;const conc='Pago profesores ('+mesNom($('#nMes').value)+')';
   const rows=$$('#nomRows .nom-row').map(r=>{const i=r.querySelectorAll('input');return{n:i[0].value.trim(),v:r2(+i[1].value||0)}}).filter(x=>x.n&&x.v>0);
   if(!rows.length){toast('No hay ningún importe',true);return}
-  const btn=$('#nomSave');btn.disabled=true;let o=nextOrden();
+  const btn=$('#nomSave');btn.disabled=true;const T=await ejercicioDeFecha(fecha);if(T!==ej()){CUR=T.nombre;localStorage.setItem(LS_KEY+'-cur',CUR)}let o=nextOrden();
   rows.forEach(r=>ej().movs.push(mv({cuenta:'banco',tipo:'gasto',categoria:'Profesores',concepto:conc,persona:r.n,importe:r.v,fecha,orden:o++})));
-  closeModals();if(await guardar(ej()))toast(`${rows.length} pagos apuntados · ${eur(rows.reduce((a,r)=>a+r.v,0))}`);btn.disabled=false;fillFilters();renderView();
+  closeModals();if(await guardar(ej()))toast(`${rows.length} pagos apuntados · ${eur(rows.reduce((a,r)=>a+r.v,0))}`);btn.disabled=false;renderAll();
 });
 
 /* ================= Novedades (una vez por dispositivo) ================= */
-const NOVEDAD={v:'1.1',tit:'Novedad',txt:'Nuevo botón «Instalar app» arriba: con un toque la tienes como una aplicación más en el ordenador o el móvil.'};
+const NOVEDAD={v:'1.2',tit:'Novedad',txt:'Los años nuevos se abren solos cada 1 de enero con los saldos del año anterior. Si apuntas algo con fecha del año siguiente, se guarda en ese año.'};
 function novedades(){
   const k=LS_KEY+'-novedad';if(localStorage.getItem(k)===NOVEDAD.v)return;localStorage.setItem(k,NOVEDAD.v);
   $('#mConfTit').textContent=NOVEDAD.tit;$('#mConfTxt').textContent=NOVEDAD.txt;$('#mConfOk').textContent='Entendido';$('#mConfOk').className='btn btn-primary';$('#mConfNo').style.display='none';confCb=null;openModal('#mConf');
@@ -884,7 +906,9 @@ async function arrancarDatos(){
     const y=String(new Date().getFullYear());DB[y]={nombre:y,inicio:y+'-01',saldoInicialBanco:0,saldoInicialCaja:0,movs:[]};CUR=y;renderAll();
     confirmar('Primera vez','¿Cargas el histórico del Excel (2013‑2026)? Elige el archivo <b>historico.json</b>.','Elegir archivo',elegirHistorico);return;
   }
-  const c=localStorage.getItem(LS_KEY+'-cur');CUR=DB[c]?c:ordenEjercicios().pop();renderAll();novedades();
+  const nuevo=await crearHasta(new Date().getFullYear());
+  const c=localStorage.getItem(LS_KEY+'-cur');CUR=nuevo||(DB[c]?c:ordenEjercicios().pop());if(nuevo)localStorage.setItem(LS_KEY+'-cur',CUR);renderAll();novedades();
+  if(nuevo)toast('¡Feliz año! Se ha abierto '+nuevo+' con los saldos de '+(+nuevo-1));
 }
 async function init(){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
