@@ -100,7 +100,7 @@ main{max-width:1280px;margin:0 auto;padding:22px 20px 90px}
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
 .quick .btn{min-height:46px;padding:10px 18px;font-size:14.5px;border-radius:14px;box-shadow:0 4px 12px rgba(15,23,42,.08)}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.g2,.g11{grid-template-columns:1fr}}
-@media(max-width:560px){.brand small,label[for=selEj]{display:none}.top-in{padding:8px 12px}.brand h1{font-size:17px}.brand img{height:38px}.status span{display:none}.kpi .val{font-size:20px}main{padding:16px 12px 90px}}
+@media(max-width:560px){#btnInstalar{font-size:0;gap:0;padding:6px 9px}#btnInstalar .ico{font-size:14px}.brand small,label[for=selEj]{display:none}.top-in{padding:8px 12px}.brand h1{font-size:17px}.brand img{height:38px}.status span{display:none}.kpi .val{font-size:20px}main{padding:16px 12px 90px}}
 
 /* Tablas */
 .tbl-wrap{overflow-x:auto}
@@ -229,6 +229,7 @@ tr:hover .row-acts{opacity:1}
     <input type="password" id="pwd" autocomplete="current-password" required>
     <button class="btn btn-primary" id="btnLogin" type="submit">Entrar</button>
     <div class="err-msg" id="loginErr" role="alert"></div>
+    <button type="button" class="btn" id="btnInstalar2" style="display:none;margin-top:4px"><svg class="ico"><use href="#i-down"/></svg>Instalar app</button>
     <p style="font-size:12.5px;margin-top:10px">Solo hay que entrar una vez: este dispositivo se queda recordado.</p>
   </form>
 </div>
@@ -237,6 +238,7 @@ tr:hover .row-acts{opacity:1}
   <div class="top-in">
     <div class="brand"><img src="logo.png" alt="" width="59" height="48"><div><h1>Tesorería</h1><small>Escuela de Música · Pinos Puente</small></div></div>
     <div class="top-right">
+      <button class="btn btn-sm btn-primary" id="btnInstalar" style="display:none"><svg class="ico"><use href="#i-down"/></svg>Instalar app</button>
       <div class="status" id="status"><i class="dot" id="dot"></i><span id="statusTxt">Al día</span></div>
       <label for="selEj" class="muted" style="font-size:13px;font-weight:600">Año</label>
       <select class="ej" id="selEj" aria-label="Ejercicio"></select>
@@ -851,11 +853,25 @@ $('#formNom').addEventListener('submit',async e=>{
 });
 
 /* ================= Novedades (una vez por dispositivo) ================= */
-const NOVEDAD={v:'1.0',tit:'¡Bienvenida!',txt:'Ya puedes llevar aquí las cuentas de la Escuela de Música. Todo el Excel desde 2013 está dentro.'};
+const NOVEDAD={v:'1.1',tit:'Novedad',txt:'Nuevo botón «Instalar app» arriba: con un toque la tienes como una aplicación más en el ordenador o el móvil.'};
 function novedades(){
   const k=LS_KEY+'-novedad';if(localStorage.getItem(k)===NOVEDAD.v)return;localStorage.setItem(k,NOVEDAD.v);
   $('#mConfTit').textContent=NOVEDAD.tit;$('#mConfTxt').textContent=NOVEDAD.txt;$('#mConfOk').textContent='Entendido';$('#mConfOk').className='btn btn-primary';$('#mConfNo').style.display='none';confCb=null;openModal('#mConf');
 }
+
+
+/* ================= Instalar app ================= */
+let instEvt=null;
+const instalada=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function mostrarInstalar(v){['#btnInstalar','#btnInstalar2'].forEach(id=>$(id).style.display=v?'':'none')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;if(!instalada())mostrarInstalar(true)});
+window.addEventListener('appinstalled',()=>{instEvt=null;mostrarInstalar(false);toast('App instalada')});
+async function instalar(){
+  if(!instEvt){toast('Abre la app con Chrome o Edge para poder instalarla',true);return}
+  instEvt.prompt();const r=await instEvt.userChoice;instEvt=null;mostrarInstalar(false);
+  if(r.outcome!=='accepted')toast('Instalación cancelada',true);
+}
+$('#btnInstalar').addEventListener('click',instalar);$('#btnInstalar2').addEventListener('click',instalar);
 
 /* ================= Arranque ================= */
 function loadScript(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
