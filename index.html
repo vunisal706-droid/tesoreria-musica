@@ -200,7 +200,7 @@ tr:hover .row-acts{opacity:1}
 .chart-box.tall{height:340px}
 .fab{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;border:none;background:var(--color-primary);color:#fff;box-shadow:0 6px 16px rgba(15,23,42,.22);cursor:pointer;display:none;align-items:center;justify-content:center}
 .fab:active{transform:scale(.94)}
-@media(max-width:760px){.fab{display:flex}}
+@media(max-width:760px){body.ready .fab{display:flex}}
 
 /* Impresión */
 @media print{
@@ -862,7 +862,7 @@ function loadScript(src){return new Promise((ok,ko)=>{const s=document.createEle
 async function arrancarDatos(){
   $('#scrLogin').style.display='none';$('#scrLoading').style.display='flex';
   try{DB=await Store.loadAll()}catch(e){console.error(e);$('#scrLoading').querySelector('p').textContent='No se han podido cargar los datos. Comprueba la conexión y recarga.';return}
-  $('#scrLoading').style.display='none';$('#hdr').style.display='';$('#app').style.display='';
+  $('#scrLoading').style.display='none';$('#hdr').style.display='';document.body.classList.add("ready");$('#app').style.display='';
   if(MODO==='local')$('#banner').innerHTML='<div class="note warn"><svg class="ico"><use href="#i-info"/></svg><span><b>Modo local:</b> los datos se guardan solo en este navegador. Rellena <code>firebase-config.js</code> para guardarlos en la nube.</span></div>';
   if(!Object.keys(DB).length){
     const y=String(new Date().getFullYear());DB[y]={nombre:y,inicio:y+'-01',saldoInicialBanco:0,saldoInicialCaja:0,movs:[]};CUR=y;renderAll();
