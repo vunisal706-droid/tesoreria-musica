@@ -202,6 +202,39 @@ tr:hover .row-acts{opacity:1}
 .fab:active{transform:scale(.94)}
 @media(max-width:760px){body.ready .fab{display:flex}}
 
+/* Hoja Excel (igual que el Excel de siempre) */
+.xl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.xl-bar select{font:inherit;font-weight:700;padding:8px 12px;border:1px solid var(--color-border);border-radius:var(--radius-md);min-height:42px;background:#fff}
+.xl-help{font-size:13px;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 12px;flex:1;min-width:260px}
+.xl-wrap{background:#fff;border:1px solid #c8c8c8;box-shadow:var(--shadow-card);overflow:auto;max-height:calc(100vh - 230px);border-radius:4px}
+table.xl{border-collapse:collapse;font-family:Arial,'Liberation Sans',Helvetica,sans-serif;font-size:13px;color:#000;table-layout:fixed;width:max-content;background:#fff}
+table.xl td{padding:0;height:18px;border:none;white-space:nowrap;overflow:hidden;vertical-align:bottom;background:#fff}
+table.xl tbody tr:nth-child(even) td{background:#fff}
+table.xl tbody tr:hover td{background:inherit}
+table.xl td.b{border-top:1px solid #000;border-bottom:1px solid #000}
+table.xl td.y{background:#ffff00!important}
+table.xl td.s{background:#ff8080!important}
+table.xl td.box{border:1px solid #000}
+table.xl td.r{text-align:right}
+table.xl td.c{text-align:center}
+table.xl .tit{font-weight:700;font-size:14.5px;text-align:center}
+table.xl .hd{font-weight:700;font-style:italic;text-align:center}
+table.xl .hd2{font-weight:700;text-align:center}
+table.xl td.ro{padding:0 3px}
+table.xl input{all:unset;box-sizing:border-box;width:100%;height:18px;padding:0 3px;font:inherit;color:#000;cursor:cell}
+table.xl input.r{text-align:right}
+table.xl input::-webkit-calendar-picker-indicator{display:none!important}
+table.xl input:focus{outline:2px solid #217346;outline-offset:-2px;background:#fff;cursor:text}
+table.xl td.neg,table.xl input.neg{color:#ff0000}
+table.xl tr.gap td{height:14px}
+table.xl tr.mes{scroll-margin-top:30px}
+.xl-logo{display:flex;align-items:center;gap:14px;padding:6px 0}
+.xl-logo img{height:64px}
+.tab .xls{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:#217346;color:#fff;font-size:11px;font-weight:800}
+.btn-xl{background:#217346;border-color:#217346;color:#fff}.btn-xl:hover{background:#185c37}
+.toast .undo{margin-left:6px;border:none;background:#e0effb;color:#08528f;font-weight:700;border-radius:8px;padding:5px 10px;cursor:pointer}
+@media print{.view.print-on .xl-wrap{max-height:none;overflow:visible;border:none;box-shadow:none}.view.print-on .xl-bar{display:none}}
+
 /* Impresión */
 @media print{
   @page{size:A4 portrait;margin:14mm}
@@ -246,6 +279,7 @@ tr:hover .row-acts{opacity:1}
   </div>
   <nav class="tabs" id="tabs">
     <button class="tab on" data-v="inicio"><svg class="ico"><use href="#i-home"/></svg>Inicio</button>
+    <button class="tab" data-v="hoja"><span class="xls">X</span>Hoja Excel</button>
     <button class="tab" data-v="movs"><svg class="ico"><use href="#i-list"/></svg>Movimientos</button>
     <button class="tab" data-v="balance"><svg class="ico"><use href="#i-doc"/></svg>Balance mensual</button>
     <button class="tab" data-v="caja"><svg class="ico"><use href="#i-coins"/></svg>Caja</button>
@@ -264,6 +298,7 @@ tr:hover .row-acts{opacity:1}
       <button class="btn btn-ing" data-new="ingreso"><svg class="ico"><use href="#i-plus"/></svg>Ingreso</button>
       <button class="btn btn-gas" data-new="gasto"><svg class="ico"><use href="#i-minus"/></svg>Gasto</button>
       <button class="btn btn-primary" data-new="traspaso"><svg class="ico"><use href="#i-swap"/></svg>Banco ⇄ Caja</button>
+      <button class="btn btn-xl" id="btnIrHoja"><span style="font-weight:800;background:#fff;color:#217346;border-radius:4px;padding:0 5px">X</span>Hoja Excel</button>
       <button class="btn btn-gold" id="btnNominas"><svg class="ico"><use href="#i-users"/></svg>Pagar profesores</button>
     </div>
     <div class="grid kpis" id="kpis"></div>
@@ -272,6 +307,18 @@ tr:hover .row-acts{opacity:1}
       <div class="card"><h3>¿En qué se gasta?</h3><div class="chart-box"><canvas id="chCat"></canvas></div></div>
     </div>
     <div class="card" style="margin-top:16px"><h3>Últimos movimientos</h3><div class="tbl-wrap" id="ultimos"></div></div>
+  </section>
+
+  <!-- HOJA EXCEL -->
+  <section class="view" id="v-hoja">
+    <div class="head"><div><h2>Hoja Excel</h2><p>Como tu Excel de siempre. Lo que escribas aquí se guarda solo y aparece en toda la app.</p></div>
+      <div class="acts"><button class="btn btn-sm" id="xlPrint"><svg class="ico"><use href="#i-print"/></svg>Imprimir</button></div></div>
+    <div class="xl-bar">
+      <label for="xlMes" class="muted" style="font-weight:700;font-size:13px">Ir al mes</label><select id="xlMes"></select>
+      <div class="xl-help">✍️ Escribe en las casillas como en el Excel: <b>Intro</b> baja a la fila de abajo y <b>Tab</b> pasa a la derecha. Los <b>saldos y totales se calculan solos</b>. Para borrar una línea, deja vacíos el concepto y el importe.</div>
+    </div>
+    <div class="xl-wrap" id="xlWrap"></div>
+    <datalist id="dlXIng"></datalist><datalist id="dlXGas"></datalist><datalist id="dlXCaja"></datalist>
   </section>
 
   <!-- MOVIMIENTOS -->
@@ -464,7 +511,7 @@ const Store={
 };
 async function guardar(ej){
   status('busy');
-  try{ej.actualizado=new Date().toISOString();await Store.save(ej);await arrastrar(ej.nombre);status('ok');return true}
+  try{assignFilas(ej);ej.actualizado=new Date().toISOString();await Store.save(ej);await arrastrar(ej.nombre);status('ok');return true}
   catch(e){console.error(e);status('err');toast('No se ha podido guardar. Comprueba la conexión.',true);return false}
 }
 
@@ -524,7 +571,7 @@ function renderAll(){
   const ult=ks[ks.length-1]; $('#txtNuevoAnio').textContent='Abrir año '+(nextName(ult));
 }
 function renderView(){
-  ({inicio:renderInicio,movs:renderMovs,balance:renderBalance,caja:renderCaja,prof:renderProf,graf:renderGraf,ajustes:renderAjustes})[VIEW]();
+  ({inicio:renderInicio,hoja:renderHoja,movs:renderMovs,balance:renderBalance,caja:renderCaja,prof:renderProf,graf:renderGraf,ajustes:renderAjustes})[VIEW]();
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;VIEW=b.dataset.v;$$('.tab').forEach(t=>t.classList.toggle('on',t===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+VIEW));renderView();window.scrollTo({top:0})});
 $('#selEj').addEventListener('change',e=>{CUR=e.target.value;localStorage.setItem(LS_KEY+'-cur',CUR);balMes=null;fillFilters();renderView()});
@@ -801,7 +848,7 @@ function openEdit(id){
   $('#mFecha').value=m.fecha;$('#mConc').value=m.concepto;$('#mPers').value=m.persona||'';$('#mImp').value=m.importe;refreshForm();openModal('#mMov');
 }
 $('#mDel').addEventListener('click',()=>{closeModals();borrar(F.id)});
-function mv(o){return Object.assign({id:uid(),persona:'',sinDia:false,orden:0},o)}
+function mv(o){return Object.assign({id:uid(),persona:'',sinDia:false,orden:0,catAuto:false},o)}
 $('#formMov').addEventListener('submit',async ev=>{
   ev.preventDefault();const err=$('#mErr');err.textContent='';
   const imp=r2(parseFloat(String($('#mImp').value).replace(',','.')));const fecha=$('#mFecha').value;
@@ -817,7 +864,7 @@ $('#formMov').addEventListener('submit',async ev=>{
       const m=findMov(F.id);if(!conc){err.textContent='⚠ Falta el concepto.';return}
       if(m.grupo)target.movs.filter(x=>x.grupo===m.grupo).forEach(x=>{x.importe=imp;if(x.fecha!==fecha){x.fecha=fecha;x.sinDia=false}});
       Object.assign(m,{cuenta:$('#mLibro').value,tipo:$('#mTipo').value,categoria:cat,concepto:conc,persona:cat==='Profesores'?pers:(m.persona||''),importe:imp});
-      if(m.fecha!==fecha){m.fecha=fecha;m.sinDia=false}
+      if(m.fecha!==fecha){if(m.fecha.slice(0,7)!==fecha.slice(0,7))delete m.fila;m.fecha=fecha;m.sinDia=false}
     }else{
       let o=nextOrden();const nuevos=[];const g=uid();
       if(F.tipo==='traspaso'){
@@ -874,8 +921,165 @@ $('#formNom').addEventListener('submit',async e=>{
   closeModals();if(await guardar(ej()))toast(`${rows.length} pagos apuntados · ${eur(rows.reduce((a,r)=>a+r.v,0))}`);btn.disabled=false;renderAll();
 });
 
+
+/* ================= Hoja Excel ================= */
+const grpOf=m=>m.cuenta==='banco'?(m.tipo==='ingreso'?'ing':'gas'):(m.tipo==='ingreso'?'cob':'pag');
+const GRP={ing:['banco','ingreso'],gas:['banco','gasto'],cob:['caja','ingreso'],pag:['caja','gasto']};
+// Coloca cada apunte en su fila del mes (como en el Excel). Los que vienen de los formularios van a la primera fila libre.
+function assignFilas(e){
+  const porMes={};(e.movs||[]).forEach(m=>{(porMes[m.fecha.slice(0,7)]=porMes[m.fecha.slice(0,7)]||[]).push(m)});
+  for(const k in porMes){
+    const L=porMes[k],used={ing:new Set([0]),gas:new Set(),cob:new Set(),pag:new Set()};
+    L.forEach(m=>{if(m.fila!=null){const g=grpOf(m);if(used[g].has(m.fila))m.fila=null;else used[g].add(m.fila)}});
+    const sig=g=>{let f=g==='ing'?1:0;while(used[g].has(f))f++;return f};
+    const sin=ordenar(L.filter(m=>m.fila==null));
+    sin.filter(m=>m.cuenta==='banco').forEach(m=>{const g=grpOf(m);m.fila=sig(g);used[g].add(m.fila)});
+    sin.filter(m=>m.cuenta==='caja').forEach(m=>{const g=grpOf(m);let f=null;
+      if(m.grupo){const ps=L.filter(x=>x.grupo===m.grupo&&x.cuenta==='banco'&&x.fila!=null);const p=ps.find(x=>x.tipo===m.tipo)||ps[0];if(p&&!used[g].has(p.fila))f=p.fila}
+      m.fila=f??sig(g);used[g].add(m.fila)});
+  }
+}
+// Formato del Excel: 1234,56,-
+const fx=n=>(Math.abs(n||0)).toFixed(2).replace('.',',')+',-';
+const fxRaw=n=>n==null||n===''?'':(+n).toFixed(2).replace('.',',');
+function parseImp(v){v=String(v).trim().replace(/[€\s]/g,'').replace(/[,.\-]+$/,'');if(!v)return null;
+  const p=v.split(/[.,]/);let n=p.length>1&&p[p.length-1].length<=2?+(p.slice(0,-1).join('')+'.'+p[p.length-1]):+p.join('');return isNaN(n)?NaN:r2(n)}
+function autoCat(m){
+  const l=norm(m.concepto);
+  if(m.cuenta==='caja'){if(m.tipo==='ingreso')return /caja|sobr|banco/.test(l)||!l?'Desde el banco':'Otros cobros';return /caixa|banco|^sobr/.test(l)?'Ingreso en banco':'Pagos en efectivo'}
+  if(m.tipo==='ingreso'){
+    if(/caixa/.test(l))return 'Traspaso desde caja';
+    if(/^(cobro |cobra )?(de )?caja/.test(l))return 'Efectivo de caja';
+    if(/matricul/.test(l))return 'Matrículas';if(/cuota/.test(l))return 'Cuotas de alumnos';
+    if(/ayto|ayuntamiento|subvenc|diputaci|junta/.test(l))return 'Subvenciones';if(/loter/.test(l))return 'Lotería';
+    if(/actuaci|contrato|fact/.test(l))return 'Actuaciones';return 'Otros ingresos'}
+  if(/^(pago a )?caja\s*$/.test(l)||/^pago a caja/.test(l))return 'Traspaso a caja';
+  if(m.persona||/pago profesores|gratificaci|nomina/.test(l))return 'Profesores';
+  if(/seguridad social|cotizaci/.test(l))return 'Seguridad Social';if(/irpf|mod 111|hacienda|impuesto/.test(l))return 'Impuestos';
+  if(/bancari|comisi|remesa|mantenimiento/.test(l))return 'Gastos bancarios';if(/refuerzo/.test(l))return 'Refuerzos';
+  if(/limpieza/.test(l))return 'Limpieza';if(/asesor|tejero|administraci|gestion/.test(l))return 'Asesoría y administración';
+  if(/seguro/.test(l))return 'Seguros';if(/corbata|camisa|chaquet|hombrera|tirante|unifor|estampaci|polo|gorra/.test(l))return 'Uniformes';
+  if(/instrument|atril|teclado|partitura|revisi|reparaci|tamtam|musimaster|bombo|guitarra|platos|baqueta|boquilla|music/.test(l))return 'Instrumentos y partituras';
+  if(/cabalgata|roscon|cena|fiesta|merienda|navidad|chocolate|ramo|florist|comida|bebida|mercadona/.test(l))return 'Fiestas y eventos';
+  if(/charanga/.test(l))return 'Charanga';
+  if(/toner|folio|papel|libreria|bazar|archivador|amazon|media markt|ordenador|web|dominio|tvc|internet/.test(l))return 'Material y oficina';
+  return 'Otros gastos';
+}
+function mesesHoja(e=ej()){if(/^\d{4}$/.test(e.nombre))return Array.from({length:12},(_,i)=>e.nombre+'-'+String(i+1).padStart(2,'0'));return mesesDe(e)}
+const finMesTxt=ym=>{const[y,m]=ym.split('-').map(Number);const d=new Date(y,m,0);return String(d.getDate()).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y};
+const iniMesTxt=ym=>{const[y,m]=ym.split('-').map(Number);const d=new Date(y,m-1,0);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+// anchos de las columnas del Excel original (A..P)
+const XW=[111,100,84,20,112,93,104,84,20,61,62,20,97,65,20,68];
+function xin(k,val,cls='',list='',ro=false){return `<input data-k="${k}" value="${esc(val)}" data-orig="${esc(val)}" class="${cls}" ${list?`list="${list}"`:''} ${ro?'readonly tabindex="-1"':''} autocomplete="off" spellcheck="false">`}
+function xamt(k,v){const raw=fxRaw(v);return `<input data-k="${k}" class="r" value="${v==null?'':fx(v)}" data-raw="${raw}" data-orig="${raw}" inputmode="decimal" autocomplete="off">`}
+let xlFocus=null;
+function renderHoja(){
+  const e=ej();if(!e)return;assignFilas(e);
+  const meses=mesesHoja(e);
+  $('#xlMes').innerHTML=meses.map(k=>`<option value="${k}">${mesNom(k)}</option>`).join('');
+  const anio=e.nombre;
+  let h=`<table class="xl"><colgroup>${XW.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><tbody>`;
+  h+=`<tr><td colspan="2" rowspan="4" style="height:76px"><div class="xl-logo"><img src="logo.png" alt=""></div></td><td colspan="6" class="tit" style="vertical-align:middle">ASOCIACIÓN MÚSICO CULTURAL CIUDAD<br>DE PINOS PUENTE</td><td colspan="8"></td></tr><tr></tr><tr></tr><tr></tr>`;
+  h+=`<tr><td colspan="8" class="s box hd2">BALANCE INGRESOS Y GASTOS AÑO ${esc(anio)}</td><td></td><td colspan="7" class="s box hd2">CAJA ${esc(anio)}</td></tr>`;
+  h+=`<tr class="gap"><td colspan="16"></td></tr>`;
+  h+=`<tr><td></td><td class="s box hd">INGRESOS</td><td></td><td></td><td></td><td class="s box hd">GASTOS</td><td colspan="10"></td></tr>`;
+  h+=`<tr><td colspan="9"></td><td class="s box hd2">COBROS</td><td colspan="2"></td><td class="s box hd2">PAGOS</td><td colspan="2"></td><td class="s box hd2">SALDO</td></tr>`;
+  let sb=+e.saldoInicialBanco||0,sc=+e.saldoInicialCaja||0,primera=true;
+  const conc=new Set(),concG=new Set(),concC=new Set();
+  meses.forEach(k=>{
+    const L=(e.movs||[]).filter(m=>m.fecha.startsWith(k));const G={ing:{},gas:{},cob:{},pag:{}};
+    L.forEach(m=>{G[grpOf(m)][m.fila]=m;(m.cuenta==='caja'?concC:m.tipo==='ingreso'?conc:concG).add(m.concepto)});
+    let maxF=0;L.forEach(m=>{maxF=Math.max(maxF,m.fila)});
+    const H=(L.length?maxF+1:4)+3;// filas + 2 libres + fila de saldo
+    const ti=L.filter(m=>grpOf(m)==='ing').reduce((a,m)=>a+m.importe,0),tg=L.filter(m=>grpOf(m)==='gas').reduce((a,m)=>a+m.importe,0);
+    const ini=r2(sb),fin=r2(sb+ti-tg);
+    for(let f=0;f<H;f++){
+      const id=k+'|'+f;let row=`<tr${f===0?` class="mes" id="xl-${k}"`:''}>`;
+      // INGRESOS
+      if(f===0)row+=`<td colspan="2" class="b ro">Saldo al ${iniMesTxt(k)}</td><td class="b r ro">${fx(ini)}</td>`;
+      else{const m=G.ing[f];row+=`<td colspan="2" class="b">${xin(id+'|ingC',m?.concepto||'','','dlXIng')}</td><td class="b">${xamt(id+'|ingI',m?.importe)}</td>`}
+      row+='<td></td>';
+      // GASTOS
+      if(f===H-1)row+=`<td colspan="3" class="b ro">Saldo al ${finMesTxt(k)}</td><td class="b r ro">${fx(fin)}</td>`;
+      else{const m=G.gas[f],pm=G.gas[f-1];const her=m&&m.persona&&pm&&pm.persona&&pm.concepto===m.concepto;
+        if(m&&!m.persona)row+=`<td colspan="3" class="b">${xin(id+'|gasC',m.concepto,'','dlXGas')}</td><td class="b">${xamt(id+'|gasI',m.importe)}</td>`;
+        else row+=`<td colspan="2" class="b">${xin(id+'|gasC',m&&!her?m.concepto:'','','dlXGas')}</td><td class="b">${xin(id+'|gasP',m?.persona||'','','dlProf')}</td><td class="b">${xamt(id+'|gasI',m?.importe)}</td>`}
+      row+='<td></td>';
+      // CAJA
+      const c=G.cob[f],p=G.pag[f];
+      row+=`<td class="b">${xin(id+'|cobC',c?.concepto||'','','dlXCaja')}</td><td class="b">${xamt(id+'|cobI',c?.importe)}</td><td></td>`;
+      row+=`<td class="b">${xin(id+'|pagC',p?.concepto||'','','dlXCaja')}</td><td class="b">${xamt(id+'|pagI',p?.importe)}</td><td></td>`;
+      if(c||p){sc=r2(sc+(c?c.importe:0)-(p?p.importe:0));row+=`<td class="box y r ro ${sc<0?'neg':''}">${fx(sc)}</td>`}
+      else if(primera&&f===0)row+=`<td class="box y r ro ${sc<0?'neg':''}">${fx(sc)}</td>`;
+      else row+='<td class="b"></td>';
+      h+=row+'</tr>';
+    }
+    primera=false;
+    const T='TOTAL '+mesNom(k).toUpperCase();
+    h+=`<tr><td colspan="2" class="y b ro">${T}</td><td class="y b r ro" style="border-right:1px solid #000">${fx(ini+ti)}</td><td></td><td colspan="3" class="y b ro">${T}</td><td class="y b r ro" style="border-right:1px solid #000">${fx(tg+fin)}</td><td colspan="8"></td></tr>`;
+    h+=`<tr class="gap"><td colspan="16"></td></tr>`;
+    sb=fin;
+  });
+  h+='</tbody></table>';
+  const wrap=$('#xlWrap'),st=wrap.scrollTop,sl=wrap.scrollLeft;wrap.innerHTML=h;wrap.scrollTop=st;wrap.scrollLeft=sl;
+  $('#dlXIng').innerHTML=[...conc].filter(Boolean).slice(-150).map(c=>`<option value="${esc(c)}">`).join('');
+  $('#dlXGas').innerHTML=[...concG].filter(Boolean).slice(-200).map(c=>`<option value="${esc(c)}">`).join('');
+  $('#dlXCaja').innerHTML=[...concC].filter(Boolean).slice(-100).map(c=>`<option value="${esc(c)}">`).join('');
+  if(!$('#dlProf').options.length)fillDatalists();
+  if(xlFocus){const el=wrap.querySelector(`[data-k="${CSS.escape(xlFocus)}"]`);xlFocus=null;if(el){el.focus({preventScroll:false});if(el.select)el.select()}}
+}
+let xlFirst=true;
+const _rh=renderHoja;
+function irMesHoja(k){const el=document.getElementById('xl-'+k);if(el)el.scrollIntoView({block:'start'})}
+$('#xlMes').addEventListener('change',e=>irMesHoja(e.target.value));
+$('#btnIrHoja').addEventListener('click',()=>$('.tab[data-v=hoja]').click());
+$('#xlPrint').addEventListener('click',()=>{const v=$('#v-hoja');v.classList.add('print-on');window.print();setTimeout(()=>v.classList.remove('print-on'),500)});
+// al entrar en la hoja, ir al mes actual
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b&&b.dataset.v==='hoja'){const h=hoy().slice(0,7);const ms=mesesHoja();const k=ms.includes(h)?h:ms[ms.length-1];$('#xlMes').value=k;setTimeout(()=>irMesHoja(k),30)}});
+// edición de casillas
+const xlWrap=$('#xlWrap');
+xlWrap.addEventListener('focusin',e=>{const i=e.target;if(i.tagName==='INPUT'&&i.dataset.raw!==undefined){i.value=i.dataset.raw;setTimeout(()=>i.select(),0)}});
+xlWrap.addEventListener('focusout',e=>{const i=e.target;if(i.tagName!=='INPUT')return;
+  if(i.value!==i.dataset.orig){commitXl(i);setTimeout(()=>{const a=document.activeElement;xlFocus=xlFocus||(a&&a.dataset&&a.dataset.k)||null;renderHoja()},0)}
+  else if(i.dataset.raw!==undefined){const n=parseImp(i.value);i.value=n==null||isNaN(n)?'':fx(n)}});
+xlWrap.addEventListener('keydown',e=>{const i=e.target;if(i.tagName!=='INPUT')return;
+  const mover=(d)=>{const[k,f,c]=i.dataset.k.split('|');const ms=mesesHoja();let K=k,F=+f+d;
+    let el=xlWrap.querySelector(`[data-k="${K}|${F}|${c}"]`)||(c==='gasP'?xlWrap.querySelector(`[data-k="${K}|${F}|gasC"]`):null);
+    if(!el){const mi=ms.indexOf(k)+(d>0?1:-1);if(ms[mi]){const all=[...xlWrap.querySelectorAll(`[data-k^="${ms[mi]}|"][data-k$="|${c}"]`)];el=d>0?all[0]:all[all.length-1]}}
+    if(el){xlFocus=el.dataset.k;if(i.value===i.dataset.orig){xlFocus=null;el.focus();el.select&&el.select()}else i.blur()}
+    else if(i.value!==i.dataset.orig){xlFocus=`${K}|${F}|${c}`;i.blur()}};
+  if(e.key==='Enter'){e.preventDefault();mover(1)}
+  else if(e.key==='ArrowDown'&&!i.list){e.preventDefault();mover(1)}
+  else if(e.key==='ArrowUp'&&!i.list){e.preventDefault();mover(-1)}
+  else if(e.key==='Escape'){i.value=i.dataset.raw!==undefined?i.dataset.raw:i.dataset.orig;i.blur()}
+});
+let xlUndo=null;
+function commitXl(i){
+  const [k,fs,campo]=i.dataset.k.split('|');const f=+fs,g=campo.slice(0,3),t=campo.slice(3);const e=ej();
+  let m=(e.movs||[]).find(x=>x.fecha.startsWith(k)&&x.fila===f&&grpOf(x)===g);
+  let val=i.value.trim();
+  if(t==='I'){const n=parseImp(val);if(Number.isNaN(n)){toast('Ese importe no se entiende. Escríbelo así: 125,50',true);xlFocus=i.dataset.k;return}val=n}
+  if(!m){
+    if(val===''||val==null)return;
+    const[cuenta,tipo]=GRP[g];const h=hoy();
+    m=mv({cuenta,tipo,concepto:'',persona:'',importe:0,fecha:h.startsWith(k)?h:k+'-01',sinDia:true,fila:f,catAuto:true,orden:nextOrden()});
+    e.movs.push(m);
+  }
+  if(m.grupo){const gg=m.grupo;e.movs.filter(x=>x.grupo===gg).forEach(x=>delete x.grupo)}
+  if(t==='C')m.concepto=val;
+  else if(t==='P')m.persona=val;
+  else m.importe=val==null?0:val;
+  // concepto heredado de la fila de arriba (pagos a profesores)
+  if(g==='gas'&&m.persona&&!m.concepto){const pm=e.movs.find(x=>x.fecha.startsWith(k)&&x.fila===f-1&&grpOf(x)==='gas');m.concepto=pm&&pm.persona?pm.concepto:'Pago profesores ('+mesNom(k)+')'}
+  if(!m.concepto&&!m.persona&&!m.importe){e.movs=e.movs.filter(x=>x!==m);xlUndo={m,ej:e};toastUndo('Línea borrada');guardar(e);return}
+  if(m.catAuto!==false)m.categoria=autoCat(m);
+  guardar(e);
+}
+function toastUndo(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span>${esc(msg)}</span><button class="undo">Deshacer</button>`;
+  t.querySelector('button').onclick=()=>{if(xlUndo){xlUndo.ej.movs.push(xlUndo.m);guardar(xlUndo.ej);xlUndo=null;renderView()}t.remove()};document.body.appendChild(t);setTimeout(()=>t.remove(),6000)}
+
 /* ================= Novedades (una vez por dispositivo) ================= */
-const NOVEDAD={v:'1.2',tit:'Novedad',txt:'Los años nuevos se abren solos cada 1 de enero con los saldos del año anterior. Si apuntas algo con fecha del año siguiente, se guarda en ese año.'};
+const NOVEDAD={v:'1.3',tit:'Novedad: Hoja Excel',txt:'Nueva pestaña «Hoja Excel»: igual que tu Excel de siempre. Escribe ahí como siempre; se guarda solo y aparece en toda la app.'};
 function novedades(){
   const k=LS_KEY+'-novedad';if(localStorage.getItem(k)===NOVEDAD.v)return;localStorage.setItem(k,NOVEDAD.v);
   $('#mConfTit').textContent=NOVEDAD.tit;$('#mConfTxt').textContent=NOVEDAD.txt;$('#mConfOk').textContent='Entendido';$('#mConfOk').className='btn btn-primary';$('#mConfNo').style.display='none';confCb=null;openModal('#mConf');
