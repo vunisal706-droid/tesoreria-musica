@@ -567,8 +567,8 @@ table.rt tr.tot td{font-weight:800;background:#f8fafc!important;border-top:2px s
 <!-- Modal contraseña -->
 <div class="modal-bg" id="mPass" role="dialog" aria-modal="true" aria-labelledby="mPassTit">
   <form class="modal" id="formPass" style="max-width:480px" autocomplete="off">
-    <h3 id="mPassTit">🔑 Pon tu propia contraseña</h3>
-    <div class="note" id="passAviso" style="margin-bottom:12px"><svg class="ico"><use href="#i-info"/></svg><span>Ahora mismo la contraseña es la que te dieron. <b>Cámbiala por una que solo sepas tú</b>: así nadie más podrá entrar en las cuentas. <b>Apúntala en un sitio seguro</b>.</span></div>
+    <h3 id="mPassTit">🔑 Rosi, pon tu contraseña</h3>
+    <div class="note" id="passAviso" style="margin-bottom:12px"><svg class="ico"><use href="#i-info"/></svg><span><b>Rosi</b>, ahora mismo la contraseña la conoce Víctor, y él no quiere saber nada de las cuentas 😄. <b>Pon una nueva que solo sepas tú</b>: así solo tú podrás entrar. <b>Apúntala en un sitio seguro</b>.</span></div>
     <div class="fgrid">
       <div class="f full" id="fPassAct"><label for="pAct">Contraseña actual</label><input type="password" id="pAct" autocomplete="current-password"></div>
       <div class="f full"><label for="pNew">Contraseña nueva</label><input type="password" id="pNew" autocomplete="new-password" minlength="6"><span class="hint">Al menos 6 letras o números.</span></div>
@@ -1417,7 +1417,7 @@ addEventListener('resize',()=>{if($('#informe').classList.contains('present'))es
 function abrirPass(primera){
   $('#formPass').reset();$('#pErr').textContent='';
   $('#passAviso').style.display=primera?'':'none';
-  $('#mPassTit').textContent=primera?'🔑 Pon tu propia contraseña':'🔑 Cambiar contraseña';
+  $('#mPassTit').textContent=primera?'🔑 Rosi, pon tu contraseña':'🔑 Cambiar contraseña';
   $('#fPassAct').style.display=PWD_SESION?'none':'';
   $('#pLuego').textContent=primera?'Más tarde':'Cancelar';
   openModal('#mPass');
