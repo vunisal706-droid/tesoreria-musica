@@ -518,7 +518,7 @@ table.rt tr.tot td{font-weight:800;background:#f8fafc!important;border-top:2px s
         <button class="btn" id="btnImport">Importar histórico</button><input type="file" id="histFile" accept=".json" hidden></div>
       <div class="card"><h3>Sesión</h3>
         <p class="muted" style="margin-top:0" id="sesInfo"></p>
-        <button class="btn" id="btnLogout">Cerrar sesión en este dispositivo</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="btnPass">🔑 Cambiar contraseña</button><button class="btn" id="btnLogout">Cerrar sesión en este dispositivo</button></div></div>
     </div>
   </section>
 </main>
@@ -561,6 +561,22 @@ table.rt tr.tot td{font-weight:800;background:#f8fafc!important;border-top:2px s
     <button type="button" class="btn btn-sm" id="nomAdd">+ Añadir profesor/a</button>
     <div class="sum-bar"><b>Total: <span id="nomTot">0,00 €</span></b></div>
     <div class="m-acts"><button type="button" class="btn" data-close>Cancelar</button><button type="submit" class="btn btn-gold" id="nomSave">Apuntar pagos</button></div>
+  </form>
+</div>
+
+<!-- Modal contraseña -->
+<div class="modal-bg" id="mPass" role="dialog" aria-modal="true" aria-labelledby="mPassTit">
+  <form class="modal" id="formPass" style="max-width:480px" autocomplete="off">
+    <h3 id="mPassTit">🔑 Pon tu propia contraseña</h3>
+    <div class="note" id="passAviso" style="margin-bottom:12px"><svg class="ico"><use href="#i-info"/></svg><span>Ahora mismo la contraseña es la que te dieron. <b>Cámbiala por una que solo sepas tú</b>: así nadie más podrá entrar en las cuentas. <b>Apúntala en un sitio seguro</b>.</span></div>
+    <div class="fgrid">
+      <div class="f full" id="fPassAct"><label for="pAct">Contraseña actual</label><input type="password" id="pAct" autocomplete="current-password"></div>
+      <div class="f full"><label for="pNew">Contraseña nueva</label><input type="password" id="pNew" autocomplete="new-password" minlength="6"><span class="hint">Al menos 6 letras o números.</span></div>
+      <div class="f full"><label for="pNew2">Repite la contraseña nueva</label><input type="password" id="pNew2" autocomplete="new-password"></div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;grid-column:1/-1"><input type="checkbox" id="pVer"> Ver lo que escribo</label>
+    </div>
+    <div class="err-msg" id="pErr" role="alert"></div>
+    <div class="m-acts"><button type="button" class="btn" id="pLuego">Más tarde</button><button type="submit" class="btn btn-primary" id="pSave">Guardar contraseña</button></div>
   </form>
 </div>
 
@@ -622,11 +638,13 @@ const COLORS=['#0b6fc2','#c9961a','#a8191b','#15803d','#7c3aed','#0e7490','#ea58
 /* ================= Almacenamiento ================= */
 const LS_KEY='tesoreria-musica-pinos-v1';
 let DB={}; // id -> ejercicio
+let CONF={}; // documentos de configuración (_seguridad)
+let PWD_SESION=null; // contraseña tecleada en esta sesión (solo en memoria)
 let CUR=null, MODO='local', fb=null;
 const Store={
   async loadAll(){
     if(MODO==='local'){try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){return{}}}
-    const snap=await fb.db.collection('ejercicios').get(); const o={}; snap.forEach(d=>o[d.id]=d.data()); return o;
+    const snap=await fb.db.collection('ejercicios').get(); const o={}; snap.forEach(d=>{if(d.id.startsWith('_'))CONF[d.id]=d.data();else o[d.id]=d.data()}); return o;
   },
   async save(ej){
     if(MODO==='local'){localStorage.setItem(LS_KEY,JSON.stringify(DB));return}
@@ -848,7 +866,7 @@ function renderAjustes(){
   $('#sIniB').value=ej().saldoInicialBanco;$('#sIniC').value=ej().saldoInicialCaja;
   $('#sIniInfo').textContent=ej().arrastre?'Se ponen solos con el saldo final del año anterior. Si los cambias a mano, dejan de actualizarse solos.':'Saldos fijados a mano (o del Excel).';
   $('#sesInfo').textContent=MODO==='local'?'Modo local: los datos se guardan solo en este navegador.':'Conectado a la nube. Los datos se ven igual en cualquier dispositivo con la sesión iniciada.';
-  $('#btnLogout').style.display=MODO==='local'?'none':'';
+  $('#btnLogout').style.display=MODO==='local'?'none':'';$('#btnPass').style.display=MODO==='local'?'none':'';
 }
 $('#btnSaldos').addEventListener('click',async()=>{const e=ej();e.arrastre=false;e.saldoInicialBanco=r2(+$('#sIniB').value||0);e.saldoInicialCaja=r2(+$('#sIniC').value||0);if(await guardar(e))toast('Saldos iniciales guardados')});
 function nextName(n){if(!n)return String(new Date().getFullYear());if(n.includes('-')){const y=+n.slice(5);return String(y+1)}return String(+n+1)}
@@ -1394,8 +1412,46 @@ document.addEventListener('keydown',e=>{if(!$('#informe').classList.contains('pr
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('#informe').classList.contains('present'))salirPres()});
 addEventListener('resize',()=>{if($('#informe').classList.contains('present'))escalaPres()});
 
+
+/* ================= Cambiar contraseña ================= */
+function abrirPass(primera){
+  $('#formPass').reset();$('#pErr').textContent='';
+  $('#passAviso').style.display=primera?'':'none';
+  $('#mPassTit').textContent=primera?'🔑 Pon tu propia contraseña':'🔑 Cambiar contraseña';
+  $('#fPassAct').style.display=PWD_SESION?'none':'';
+  $('#pLuego').textContent=primera?'Más tarde':'Cancelar';
+  openModal('#mPass');
+}
+$('#btnPass').addEventListener('click',()=>abrirPass(false));
+$('#pVer').addEventListener('change',e=>['#pAct','#pNew','#pNew2'].forEach(id=>$(id).type=e.target.checked?'text':'password'));
+$('#pLuego').addEventListener('click',()=>{closeModals();novedades()});
+$('#formPass').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#pErr');err.textContent='';
+  const act=PWD_SESION||$('#pAct').value,n1=$('#pNew').value,n2=$('#pNew2').value;
+  if(!act){err.textContent='⚠ Escribe la contraseña actual.';return}
+  if(n1.length<6){err.textContent='⚠ La nueva tiene que tener al menos 6 letras o números.';return}
+  if(n1!==n2){err.textContent='⚠ Las dos contraseñas nuevas no son iguales.';return}
+  if(n1===act){err.textContent='⚠ La nueva tiene que ser distinta de la de ahora.';return}
+  const b=$('#pSave');b.disabled=true;b.textContent='Guardando…';
+  try{
+    const u=fb.auth.currentUser;
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,act));
+    await u.updatePassword(n1);
+    PWD_SESION=n1;
+    CONF._seguridad={passCambiada:true,fecha:new Date().toISOString()};
+    await fb.db.collection('ejercicios').doc('_seguridad').set(CONF._seguridad);
+    closeModals();
+    $('#mConfTit').textContent='✅ Contraseña cambiada';
+    $('#mConfTxt').innerHTML='Desde ahora solo se entra con tu nueva contraseña. <b>Apúntala en un sitio seguro.</b><br><br>Este aparato sigue con la sesión abierta. En los demás habrá que escribir la contraseña nueva.';
+    $('#mConfOk').textContent='Entendido';$('#mConfOk').className='btn btn-primary';$('#mConfNo').style.display='none';confCb=()=>novedades();openModal('#mConf');
+  }catch(x){console.error(x);
+    err.textContent=(x.code==='auth/wrong-password'||x.code==='auth/invalid-credential'||x.code==='auth/invalid-login-credentials')?'⚠ La contraseña actual no es correcta.':x.code==='auth/weak-password'?'⚠ Esa contraseña es muy fácil. Prueba otra más larga.':x.code==='auth/network-request-failed'?'⚠ No hay conexión a internet.':x.code==='auth/too-many-requests'?'⚠ Demasiados intentos. Espera unos minutos.':'⚠ No se ha podido cambiar. Inténtalo otra vez.';
+    if(x.code==='auth/wrong-password'||x.code==='auth/invalid-credential'||x.code==='auth/invalid-login-credentials'){PWD_SESION=null;$('#fPassAct').style.display=''}}
+  finally{b.disabled=false;b.textContent='Guardar contraseña'}
+});
+
 /* ================= Novedades (una vez por dispositivo) ================= */
-const NOVEDAD={v:'1.4',tit:'Novedad: Informe de cuentas',txt:'Nueva pestaña «Informe de cuentas»: elige los meses y sale un informe completo con gráficas para imprimir o presentar en pantalla.'};
+const NOVEDAD={v:'1.5',tit:'Novedad',txt:'Ya puedes cambiar la contraseña cuando quieras en Ajustes → «Cambiar contraseña».'};
 function novedades(){
   const k=LS_KEY+'-novedad';if(localStorage.getItem(k)===NOVEDAD.v)return;localStorage.setItem(k,NOVEDAD.v);
   $('#mConfTit').textContent=NOVEDAD.tit;$('#mConfTxt').textContent=NOVEDAD.txt;$('#mConfOk').textContent='Entendido';$('#mConfOk').className='btn btn-primary';$('#mConfNo').style.display='none';confCb=null;openModal('#mConf');
@@ -1427,7 +1483,8 @@ async function arrancarDatos(){
     confirmar('Primera vez','¿Cargas el histórico del Excel (2013‑2026)? Elige el archivo <b>historico.json</b>.','Elegir archivo',elegirHistorico);return;
   }
   const nuevo=await crearHasta(new Date().getFullYear());
-  const c=localStorage.getItem(LS_KEY+'-cur');CUR=nuevo||(DB[c]?c:ordenEjercicios().pop());if(nuevo)localStorage.setItem(LS_KEY+'-cur',CUR);renderAll();novedades();
+  const c=localStorage.getItem(LS_KEY+'-cur');CUR=nuevo||(DB[c]?c:ordenEjercicios().pop());if(nuevo)localStorage.setItem(LS_KEY+'-cur',CUR);renderAll();
+  if(MODO==='firebase'&&!(CONF._seguridad&&CONF._seguridad.passCambiada))abrirPass(true);else novedades();
   if(nuevo)toast('¡Feliz año! Se ha abierto '+nuevo+' con los saldos de '+(+nuevo-1));
 }
 async function init(){
@@ -1451,8 +1508,8 @@ async function init(){
 }
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();const b=$('#btnLogin');b.disabled=true;b.textContent='Entrando…';$('#loginErr').textContent='';
-  try{await fb.auth.signInWithEmailAndPassword(window.TESORERIA_EMAIL,$('#pwd').value)}
-  catch(err){$('#loginErr').textContent='⚠ Contraseña incorrecta o sin conexión.'}
+  try{PWD_SESION=$('#pwd').value;await fb.auth.signInWithEmailAndPassword(window.TESORERIA_EMAIL,PWD_SESION)}
+  catch(err){PWD_SESION=null;$('#loginErr').textContent='⚠ Contraseña incorrecta o sin conexión.'}
   finally{b.disabled=false;b.textContent='Entrar'}
 });
 init();
